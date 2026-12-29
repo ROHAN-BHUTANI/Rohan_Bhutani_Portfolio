@@ -82,9 +82,9 @@ export const PROJECTS = [
       "Laptop benchmark (local, fsync per commit): 3-node quorum writes ran at 840 to 1168 ops/s (p50 10.6 to 14.1 ms, 16 clients) against 2.0k to 2.4k ops/s for 1 node, which quantifies the cost of replication. One earlier, much slower pass is reported in the README.",
       "CI runs gofmt, vet, race tests and a Docker build. Documented limits: no auth or TLS, static membership, no power-loss testing.",
     ],
-    evidence: "On the feat/raft-replication branch run `go test -race ./internal/cluster/`. Fault-injection tests: internal/cluster/cluster_test.go (for example TestKillLeaderNoAckedWriteLost). Benchmark: internal/cluster/bench_test.go. The numbers are from one laptop, local, fsync per commit: relative, not production figures.",
+    evidence: "On the main branch run `go test -race ./internal/cluster/`. Fault-injection tests: internal/cluster/cluster_test.go (for example TestKillLeaderNoAckedWriteLost). Benchmark: internal/cluster/bench_test.go. The numbers are from one laptop, local, fsync per commit: relative, not production figures.",
     links: [
-      { label: "Raft code (feat/raft-replication branch)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service/tree/feat/raft-replication" },
+      { label: "Raft code (main branch)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service/tree/main" },
       { label: "Repository (main)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service" },
     ],
   },
