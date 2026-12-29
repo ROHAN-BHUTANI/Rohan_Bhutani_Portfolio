@@ -46,7 +46,7 @@ export default function Hero() {
         <motion.div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start"
           initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 1.7, duration: 1 }}>
           <a href={`mailto:${PROFILE.email}`} className="btn btn-primary !px-5 !py-2.5 text-sm">Email me</a>
-          {PROFILE.resume && <a href={PROFILE.resume} download className="btn btn-ghost !px-5 !py-2.5 text-sm">Resume (PDF)</a>}
+          {PROFILE.resume && <a href={PROFILE.resume} download className="btn btn-primary !px-5 !py-2.5 text-sm">Download resume <span className="font-normal opacity-80">({PROFILE.resumeNote})</span></a>}
           <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-ghost !px-5 !py-2.5 text-sm">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
           <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost !px-5 !py-2.5 text-sm">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
           <a href="#projects" className="btn btn-ghost !px-5 !py-2.5 text-sm">See projects</a>

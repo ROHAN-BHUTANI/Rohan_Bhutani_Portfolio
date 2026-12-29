@@ -7,8 +7,9 @@ export const PROFILE = {
   email: "bhutanirohan13@gmail.com",
   github: "https://github.com/ROHAN-BHUTANI",
   linkedin: "https://www.linkedin.com/in/rohan-bhutani-149030319",
-  // Public path of a general resume PDF (for example "/Rohan_Bhutani_Resume.pdf" once one is added to /public). null hides the button.
-  resume: null as string | null,
+  // Public path of the general resume PDF in /public. null hides the button.
+  resume: "/Rohan_Bhutani_Resume.pdf" as string | null,
+  resumeNote: "PDF, 76 KB, 1 page",
   summary:
     "Computer Science undergraduate (2027 graduate) and current backend SDE intern at Interview Kickstart. I ship tested, observable back-end and data systems in Go and Python: a Raft-replicated key-value store with fault-injection tests, a policy-gated AI-agent backend, and a multilingual clinical-triage pipeline.",
 };
@@ -48,6 +49,7 @@ export const EXPERIENCE = [
     points: [
       "Built and integrated 11+ REST APIs and a tracker data model on Flask and MongoDB Atlas, connecting a nonprofit tracker end to end with a Telegram bot.",
     ],
+    note: "Code is private (event project), so there is no public link.",
   },
   {
     org: "AICTE / Shell India Markets / Edunet Skills4Future",
@@ -99,6 +101,7 @@ export const PROJECTS = [
       "An AI agent proposes actions and a deterministic policy engine alone approves them. Malformed AI output is escalated, never executed (synthetic data).",
       "A state machine blocks illegal case transitions; typed tools and an audit-event logger keep every action traceable. Verified with 32 pytest tests.",
     ],
+    note: "Public code only; no live demo is published yet.",
     links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/recoup" }],
   },
   {
@@ -114,6 +117,8 @@ export const PROJECTS = [
       "Unified 13+ medical datasets under one routing and severity schema for a dual-head model (13-class routing, 5-tier severity) across English, Hindi and Hinglish.",
       "Protected evaluation integrity with deduplication, leakage-aware preprocessing and audits of problem labels such as circular severity labels. Served via a Dockerized FastAPI endpoint with a rule-based safety layer.",
     ],
+    note: "Research prototype: public code, no live demo.",
+    links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/MediTriageAI" }],
   },
   {
     id: "aidroute",
@@ -129,18 +134,23 @@ export const PROJECTS = [
       "A disaster simulation (flood, fire, accident) blocks roads and triggers re-routing. Gemini writes the explanation for each decision, with a deterministic fallback so it also runs without an API key.",
       "Next.js and Leaflet dashboard showing the routes on a map.",
     ],
-    links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/AIDROUTE-emergency-routing" }],
+    links: [
+      { label: "Live dashboard (prototype)", href: "https://aidroute-dashboard.vercel.app" },
+      { label: "Repository", href: "https://github.com/ROHAN-BHUTANI/AIDROUTE-emergency-routing" },
+    ],
   },
   {
     id: "neural",
     problem: "Brain-MRI decision support.",
-    approach: "A prototype built with a team.",
+    approach: "A team prototype. The team repo README describes a DenseNet121 classifier, an Isolation Forest input check, symptom fusion, Grad-CAM heatmaps, similar-scan retrieval and longitudinal tracking in a Streamlit app.",
     result: "The team took 1st place.",
     poster: "1st place",
     title: "Neural Nexus 2.0",
     tag: "1st place, team",
-    stack: ["Brain MRI", "Decision support"],
+    stack: ["Brain MRI", "DenseNet121", "Grad-CAM", "Streamlit"],
     points: ["Brain-MRI decision-support prototype built with a team that took 1st place."],
+    note: "Team project, 1st place. The code lives in a teammate's repository, not mine. I was a team member.",
+    links: [{ label: "Team repo (teammate's account)", href: "https://github.com/ANNI160/Neural_Nexus" }],
   },
 ];
 
