@@ -1,5 +1,6 @@
 import Avatar from "./Avatar";
 import Reveal from "./Reveal";
+import VoiceIntro from "./VoiceIntro";
 import { PROFILE } from "@/lib/content";
 
 export default function Hero() {
@@ -31,6 +32,9 @@ export default function Hero() {
             <a href="#projects" className="btn btn-primary">See my projects</a>
             <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-ghost">GitHub</a>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">LinkedIn</a>
+          </Reveal>
+          <Reveal delay={0.4}>
+            <VoiceIntro />
           </Reveal>
         </div>
         <Reveal from="right" delay={0.2}>

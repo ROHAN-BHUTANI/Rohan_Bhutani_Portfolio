@@ -16,6 +16,7 @@ export const NAV = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
+  { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -98,6 +99,17 @@ export const PROJECTS = [
     ],
   },
   {
+    title: "AIDRoute: Emergency Routing",
+    tag: "Prototype",
+    stack: ["Flask", "NetworkX", "Gemini", "Next.js", "React", "TypeScript", "Leaflet"],
+    points: [
+      "Emergency-routing prototype: a Flask and NetworkX engine scores routes by combining distance, traffic and disaster impact, then picks a hospital and gives an ETA and risk level.",
+      "A disaster simulation (flood, fire, accident) blocks roads and triggers re-routing. Gemini writes the explanation for each decision, with a deterministic fallback so it also runs without an API key.",
+      "Next.js and Leaflet dashboard showing the routes on a map.",
+    ],
+    links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/AIDROUTE-emergency-routing" }],
+  },
+  {
     title: "Neural Nexus 2.0",
     tag: "1st place, team",
     stack: ["Brain MRI", "Decision support"],
@@ -131,3 +143,12 @@ export const EDUCATION = {
   when: "2023 to 2027 (expected)",
   cgpa: "CGPA 9.18/10",
 };
+
+export const BOOK = {
+  title: "Ink and Silence",
+  kind: "Poetry collection",
+  blurb: "A poetry collection by Rohan Bhutani, co-written with Shruti Sharma, published on Amazon Kindle.",
+};
+
+export const VOICE_SCRIPT =
+  "Hi, I'm Rohan Bhutani, a computer science undergraduate graduating in 2027, and currently a backend software development intern at Interview Kickstart. I build back-end and data systems in Go and Python. My projects include a Raft-replicated key-value store with fault-injection tests, a payment-recovery AI agent where a deterministic policy engine approves every action, and a multilingual clinical-triage pipeline built on more than thirteen datasets. I was a JPMorganChase Code for Good finalist, and my team won first place at Neural Nexus 2.0. Thanks for stopping by. You can reach me by email, GitHub or LinkedIn.";

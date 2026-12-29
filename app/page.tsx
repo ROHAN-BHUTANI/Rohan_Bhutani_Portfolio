@@ -3,7 +3,7 @@ import Section from "@/components/Section";
 import Reveal from "@/components/Reveal";
 import Spotlight from "@/components/Spotlight";
 import CountUp from "@/components/CountUp";
-import { CERTS, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, STATS } from "@/lib/content";
+import { BOOK, CERTS, EDUCATION, EXPERIENCE, PROFILE, PROJECTS, SKILLS, STATS } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -136,7 +136,17 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="contact" index="05" title="Contact">
+      <Section id="writing" index="05" title="Writing">
+        <Reveal from="left">
+          <Spotlight className="max-w-2xl p-6 sm:p-8">
+            <p className="font-mono text-xs text-accent">{BOOK.kind}</p>
+            <h3 className="mt-1 font-display text-3xl font-semibold">{BOOK.title}</h3>
+            <p className="mt-3 text-muted">{BOOK.blurb}</p>
+          </Spotlight>
+        </Reveal>
+      </Section>
+
+      <Section id="contact" index="06" title="Contact">
         <Reveal>
           <p className="max-w-xl font-display text-2xl leading-snug sm:text-3xl">
             Open to backend and software engineering roles. Email is the fastest way to reach me.

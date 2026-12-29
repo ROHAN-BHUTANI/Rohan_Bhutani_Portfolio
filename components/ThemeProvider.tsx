@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 
 export type Theme = "dawn" | "day" | "night";
 export const THEMES: Theme[] = ["dawn", "day", "night"];
@@ -13,16 +13,21 @@ export const useTheme = () => useContext(Ctx);
 // Runs before first paint (see layout.tsx): saved choice, else time of day.
 export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='dawn'&&t!=='day'&&t!=='night'){var h=new Date().getHours();t=(h>=5&&h<8)||(h>=17&&h<19)?'dawn':h>=8&&h<17?'day':'night'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='day'}})()`;
 
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("day");
+const subscribe = (cb: () => void) => {
+  const mo = new MutationObserver(cb);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => mo.disconnect();
+};
+const read = (): Theme => {
+  const t = document.documentElement.dataset.theme as Theme | undefined;
+  return t && THEMES.includes(t) ? t : "day";
+};
 
-  useEffect(() => {
-    const t = document.documentElement.dataset.theme as Theme | undefined;
-    if (t && THEMES.includes(t)) setThemeState(t);
-  }, []);
+export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+  // The html data-theme attribute (set before paint) is the single source of truth.
+  const theme = useSyncExternalStore(subscribe, read, () => "day" as Theme);
 
   const setTheme = useCallback((t: Theme) => {
-    setThemeState(t);
     document.documentElement.dataset.theme = t;
     try {
       localStorage.setItem("theme", t);

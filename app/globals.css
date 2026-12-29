@@ -1,6 +1,17 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-bg: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-fg: rgb(var(--fg));
+  --color-muted: rgb(var(--muted));
+  --color-accent: rgb(var(--accent));
+  --color-accent2: rgb(var(--accent2));
+  --color-line: rgb(var(--line));
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-mono: var(--font-jb), ui-monospace, monospace;
+}
 
 /* Theme tokens are space-separated RGB so Tailwind can apply opacity. */
 :root, :root[data-theme="day"] {
@@ -8,7 +19,7 @@
   --accent: 67 56 202; --accent2: 190 24 93; --line: 27 26 46;
 }
 :root[data-theme="dawn"] {
-  --bg: 253 238 230; --surface: 255 250 246; --fg: 42 27 46; --muted: 94 70 94;
+  --bg: 253 238 230; --surface: 255 250 246; --fg: 42 27 46; --muted: 70 48 72;
   --accent: 176 52 11; --accent2: 109 40 217; --line: 42 27 46;
 }
 :root[data-theme="night"] {
@@ -27,7 +38,7 @@ body { overflow-x: hidden; transition: background-color .8s ease, color .8s ease
 /* Sky: three gradients crossfaded by theme */
 .sky { position: fixed; inset: 0; z-index: 0; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
 .sky-day { background: linear-gradient(180deg, #e8eeff 0%, #f7f4ed 55%, #fdf3e4 100%); }
-.sky-dawn { background: linear-gradient(180deg, #8f7ad1 0%, #f2a6a0 38%, #fdd9b5 70%, #fdeee6 100%); }
+.sky-dawn { background: linear-gradient(180deg, #b9a6e6 0%, #f4b0a6 38%, #fdd9b5 70%, #fdeee6 100%); }
 .sky-night { background: radial-gradient(120% 80% at 50% 0%, #1b1b4a 0%, #0b0c22 55%, #05060f 100%); }
 :root:not([data-theme]) .sky-day, :root[data-theme="day"] .sky-day,
 :root[data-theme="dawn"] .sky-dawn, :root[data-theme="night"] .sky-night { opacity: 1; }
@@ -81,3 +92,21 @@ body { overflow-x: hidden; transition: background-color .8s ease, color .8s ease
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* Character: waves hello on every load, then rests; static raised hand for reduced motion */
+.arm { transform-origin: 252px 250px; transform-box: view-box; }
+.arm-static { transform: rotate(-150deg); }
+.arm-wave { animation: armWave 5s ease-in-out .6s both; }
+@keyframes armWave {
+  0% { transform: rotate(0); }
+  12% { transform: rotate(-150deg); }
+  20% { transform: rotate(-138deg); } 28% { transform: rotate(-162deg); } 36% { transform: rotate(-138deg); }
+  44% { transform: rotate(-162deg); } 52% { transform: rotate(-138deg); } 60% { transform: rotate(-162deg); }
+  68% { transform: rotate(-138deg); } 76% { transform: rotate(-155deg); }
+  90%, 100% { transform: rotate(0); }
+}
+.hi { opacity: 1; }
+.hi-anim { animation: hi 5s ease-in-out .6s both; }
+@keyframes hi { 0%, 8% { opacity: 0; transform: translateY(6px); } 16%, 78% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+.steam { animation: steam 3s ease-in-out infinite; }
+@keyframes steam { 50% { transform: translateY(-4px); opacity: .15; } }

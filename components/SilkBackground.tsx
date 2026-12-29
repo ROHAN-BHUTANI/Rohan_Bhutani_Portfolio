@@ -16,9 +16,8 @@ export default function SilkBackground() {
   const { theme } = useTheme();
   const themeRef = useRef<Theme>(theme);
   const wake = useRef<() => void>(() => {});
-  themeRef.current = theme;
-
   useEffect(() => {
+    themeRef.current = theme;
     wake.current();
   }, [theme]);
 
