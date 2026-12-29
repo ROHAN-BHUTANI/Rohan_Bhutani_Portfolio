@@ -1,7 +1,7 @@
 // Every fact here comes from the master resume. Nothing is invented.
 export const PROFILE = {
   name: "Rohan Bhutani",
-  role: "Software Engineer",
+  role: "Backend engineering intern | B.Tech CSE 2027",
   focus: "Backend Systems, Data & Applied ML",
   location: "Dehradun, India",
   email: "bhutanirohan13@gmail.com",
@@ -19,7 +19,6 @@ export const NAV = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -68,6 +67,7 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     id: "raft",
+    access: "Public repo, Raft branch",
     problem: "Keep a key-value store from losing an acknowledged write when a node fails.",
     approach: "3-node Raft cluster on hashicorp/raft and BoltDB, with snapshots, leader redirect and linearizable reads.",
     result: "3-node quorum writes 840 to 1168 ops/s vs 2.0k to 2.4k for 1 node (laptop, local, fsync per commit). Fault-injection tests green under the race detector on 3 consecutive runs.",
@@ -82,7 +82,7 @@ export const PROJECTS = [
       "Laptop benchmark (local, fsync per commit): 3-node quorum writes ran at 840 to 1168 ops/s (p50 10.6 to 14.1 ms, 16 clients) against 2.0k to 2.4k ops/s for 1 node, which quantifies the cost of replication. One earlier, much slower pass is reported in the README.",
       "CI runs gofmt, vet, race tests and a Docker build. Documented limits: no auth or TLS, static membership, no power-loss testing.",
     ],
-    note: "The Raft replication work lives on the feat/raft-replication branch.",
+    evidence: "On the feat/raft-replication branch run `go test -race ./internal/cluster/`. Fault-injection tests: internal/cluster/cluster_test.go (for example TestKillLeaderNoAckedWriteLost). Benchmark: internal/cluster/bench_test.go. The numbers are from one laptop, local, fsync per commit: relative, not production figures.",
     links: [
       { label: "Raft code (feat/raft-replication branch)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service/tree/feat/raft-replication" },
       { label: "Repository (main)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service" },
@@ -90,6 +90,7 @@ export const PROJECTS = [
   },
   {
     id: "recoup",
+    access: "Public repo",
     problem: "Stop an AI agent from taking unsafe actions in payment recovery.",
     approach: "The agent proposes; a deterministic policy engine alone approves. Malformed AI output is escalated, never executed.",
     result: "Verified with 32 pytest tests (synthetic data).",
@@ -102,10 +103,12 @@ export const PROJECTS = [
       "A state machine blocks illegal case transitions; typed tools and an audit-event logger keep every action traceable. Verified with 32 pytest tests.",
     ],
     note: "Public code only; no live demo is published yet.",
+    evidence: "Run `pytest` in the repository. The tests/ folder has unit, integration and guardrail_adversarial suites.",
     links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/recoup" }],
   },
   {
     id: "meditriage",
+    access: "Public repo, no demo",
     problem: "Many medical datasets with no shared schema and a risk of leaked evaluation data.",
     approach: "Unified 13+ datasets under one routing and severity schema, with deduplication and leakage-aware preprocessing, for a dual-head model.",
     result: "English, Hindi and Hinglish triage served through a Dockerized FastAPI endpoint with a rule-based safety layer (ongoing research).",
@@ -118,10 +121,12 @@ export const PROJECTS = [
       "Protected evaluation integrity with deduplication, leakage-aware preprocessing and audits of problem labels such as circular severity labels. Served via a Dockerized FastAPI endpoint with a rule-based safety layer.",
     ],
     note: "Research prototype: public code, no live demo.",
+    evidence: "The deduplication stage is meditriage/builder/stages/deduplicate.py, and the leakage and data-validity review is reports/final_research_audit/03_FEATURE_LEAKAGE_AND_DATA_VALIDITY.md in the repository.",
     links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/MediTriageAI" }],
   },
   {
     id: "aidroute",
+    access: "Live demo, public repo",
     problem: "Pick a sensible emergency route when roads are blocked by a disaster.",
     approach: "Flask and NetworkX score routes on distance, traffic and disaster impact; a disaster simulation triggers re-routing; Gemini explains, with a deterministic fallback.",
     result: "Chooses a hospital with an ETA and risk level, shown on a Next.js and Leaflet map (prototype).",
@@ -134,6 +139,7 @@ export const PROJECTS = [
       "A disaster simulation (flood, fire, accident) blocks roads and triggers re-routing. Gemini writes the explanation for each decision, with a deterministic fallback so it also runs without an API key.",
       "Next.js and Leaflet dashboard showing the routes on a map.",
     ],
+    evidence: "Open the live dashboard and use the disaster simulation. The repository has scripts/smoke_test.py.",
     links: [
       { label: "Live dashboard (prototype)", href: "https://aidroute-dashboard.vercel.app" },
       { label: "Repository", href: "https://github.com/ROHAN-BHUTANI/AIDROUTE-emergency-routing" },
@@ -141,6 +147,7 @@ export const PROJECTS = [
   },
   {
     id: "neural",
+    access: "Team repo, teammate's account",
     problem: "Brain-MRI decision support.",
     approach: "A team prototype. The team repo README describes a DenseNet121 classifier, an Isolation Forest input check, symptom fusion, Grad-CAM heatmaps, similar-scan retrieval and longitudinal tracking in a Streamlit app.",
     result: "The team took 1st place.",
@@ -149,6 +156,7 @@ export const PROJECTS = [
     tag: "1st place, team",
     stack: ["Brain MRI", "DenseNet121", "Grad-CAM", "Streamlit"],
     points: ["Brain-MRI decision-support prototype built with a team that took 1st place."],
+    evidence: "The team repository's README lists the features above. I have no separate private code to show here.",
     note: "Team project, 1st place. The code lives in a teammate's repository, not mine. I was a team member.",
     links: [{ label: "Team repo (teammate's account)", href: "https://github.com/ANNI160/Neural_Nexus" }],
   },

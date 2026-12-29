@@ -1,5 +1,7 @@
 # Rohan Bhutani | Portfolio
 
+Backend engineering intern | B.Tech CSE 2027. Backend systems, data and applied ML.
+
 Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, three.js.
 
 ## The idea

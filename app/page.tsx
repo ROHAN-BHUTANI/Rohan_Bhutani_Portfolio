@@ -10,7 +10,7 @@ import Projects from "@/components/Projects";
 import SkillGraph from "@/components/SkillGraph";
 import LazyRaft from "@/components/LazyRaft";
 import Figure from "@/components/Figure";
-import VoiceIntro from "@/components/VoiceIntro";
+import { Transcript } from "@/components/VoiceIntro";
 import { BOOK, CERTS, EDUCATION, EXPERIENCE, PROFILE, STATS } from "@/lib/content";
 
 export default function Home() {
@@ -18,7 +18,7 @@ export default function Home() {
   const hasAudio = existsSync(join(process.cwd(), "public/audio/intro.mp3"));
   return (
     <>
-      <Hero />
+      <Hero hasAudio={hasAudio} />
 
       <ActTitle act="Act I" word="Prologue" line="The engineer" />
       <Section id="about" title="About">
@@ -29,13 +29,13 @@ export default function Home() {
               <p className="mt-4 leading-relaxed text-muted">
                 I try to prove the systems I build work: race-detector tests, fault injection, benchmarks with their caveats written down, and policy checks around anything an AI agent proposes.
               </p>
+              <Transcript />
             </div>
             <Spotlight className="mt-5 p-5">
               <p className="text-sm font-semibold text-accent">Education</p>
               <p className="mt-1 font-display text-lg">{EDUCATION.school}</p>
               <p className="text-muted">{EDUCATION.degree} · {EDUCATION.when} · {EDUCATION.cgpa}</p>
             </Spotlight>
-            <VoiceIntro hasAudio={hasAudio} />
           </Reveal>
           <ul className="grid grid-cols-2 content-start gap-4">
             {STATS.map((s, i) => (
@@ -97,42 +97,28 @@ export default function Home() {
       <ActTitle act="Act III" word="Projects" line="Now showing" />
       <Section id="projects" title="Projects">
         <Projects />
-        <Reveal className="mt-8">
-          <h3 className="mb-2 inline-block rounded-xl bg-surface/60 px-3 py-1 font-display text-2xl font-semibold uppercase tracking-[0.08em] backdrop-blur-sm">The cluster</h3>
-          <p className="mb-4 max-w-2xl rounded-xl bg-surface/90 px-4 py-2 text-fg/90 backdrop-blur-sm">Kill the leader and watch the followers elect a new one. This is what the fault-injection tests check in the Raft key-value store.</p>
-          <LazyRaft />
+        <Reveal className="mt-4">
+          <details className="card group p-4">
+            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-accent">Try the cluster: kill the Raft leader and watch a new election (illustration)</summary>
+            <p className="mb-3 mt-2 max-w-2xl text-fg/90">This is what the fault-injection tests check in the Raft key-value store.</p>
+            <LazyRaft />
+          </details>
         </Reveal>
       </Section>
 
       <ActTitle act="Act IV" word="Toolkit" line="What it runs on" />
       <Section id="skills" title="Skills">
+        <div className="grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
         <Reveal>
-          <div className="card mx-auto max-w-2xl p-4 sm:p-6"><SkillGraph /></div>
+          <div className="card p-4 sm:p-6"><SkillGraph /></div>
         </Reveal>
-        <Reveal className="mt-6" delay={0.1}>
+        <Reveal delay={0.1}>
           <Spotlight className="p-5">
             <h3 className="font-display text-lg font-semibold text-accent">Certifications</h3>
             <ul className="mt-3 space-y-1.5 text-fg/90">{CERTS.map((c) => <li key={c}>{c}</li>)}</ul>
           </Spotlight>
         </Reveal>
-      </Section>
-
-      <Section id="writing" title="Writing">
-        <Reveal from="left">
-          <Spotlight className="max-w-2xl p-4 sm:p-5">
-            <p className="font-mono text-xs text-accent">{BOOK.kind} · beyond code</p>
-            <h3 className="mt-1 font-display text-xl font-semibold">{BOOK.title} <span className="text-base font-normal text-muted">by {BOOK.authors}</span></h3>
-            <p className="mt-1 text-sm text-muted">{BOOK.meta}.</p>
-            <div className="mt-3 flex flex-wrap gap-3">
-              <a href={BOOK.href} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
-                View on Pothi <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a href={BOOK.amazon} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
-                Also on Amazon <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </div>
-          </Spotlight>
-        </Reveal>
+        </div>
       </Section>
 
       <Section id="contact" title="Contact">
@@ -148,19 +134,39 @@ export default function Home() {
             <p className="mt-3 text-sm text-muted">{PROFILE.location}</p>
           </div>
         </Reveal>
-        <div className="h-[34svh] md:h-[44svh]"><Figure /></div>
+        <div className="h-[24svh] md:h-[34svh]"><Figure /></div>
         </div>
-        <footer className="mt-8 max-w-3xl rounded-xl bg-surface/90 p-4 text-xs leading-relaxed text-muted backdrop-blur-sm">
+      </Section>
+
+      <section id="writing" aria-label="Writing" className="relative z-10 mx-auto max-w-6xl px-5 pb-4 sm:px-8">
+        <Spotlight className="max-w-2xl p-4">
+          <p className="font-mono text-xs text-accent">{BOOK.kind} · beyond code</p>
+          <h2 className="mt-1 font-display text-lg font-semibold">{BOOK.title} <span className="text-sm font-normal text-muted">by {BOOK.authors}</span></h2>
+          <p className="mt-1 text-sm text-muted">{BOOK.meta}.</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <a href={BOOK.href} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
+              View on Pothi <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a href={BOOK.amazon} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
+              Also on Amazon <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </Spotlight>
+      </section>
+
+      <footer className="relative z-10 mx-auto mb-6 max-w-6xl px-5 sm:px-8">
+        <div className="max-w-3xl rounded-xl bg-surface/90 p-4 text-xs leading-relaxed text-muted backdrop-blur-sm">
           <p className="font-mono uppercase tracking-[0.3em] text-fg">End credits</p>
           <p className="mt-2">
-            Written and designed by Rohan Bhutani. Built with Next.js, React, Tailwind CSS, Framer Motion and three.js (all MIT licensed). The silk and sky shader is original to this site; ideas from the wider creative-web community (layered cloth, scroll-driven light) informed it, with no code copied.
+            Written and designed by Rohan Bhutani. Built with Next.js, React, Tailwind CSS, Framer Motion and three.js (all MIT licensed). Fonts: Space Grotesk, Inter and JetBrains Mono (SIL Open Font License, via Google Fonts). The silk and sky shader is original to this site.
           </p>
           <p className="mt-2">
             Skyline photo by Chris DeSort via Unsplash (Unsplash License). Moon imagery: NASA/GSFC/Arizona State University, Lunar Reconnaissance Orbiter Camera full-Moon mosaic (public domain). Both are graded and layered in the browser.
           </p>
-          <p className="mt-2">© {new Date().getFullYear()} {PROFILE.name}</p>
-        </footer>
-      </Section>
+          <p className="mt-2"><a href="#writing" className="inline-flex min-h-[44px] items-center underline">Writing: Ink &amp; Silence</a></p>
+          <p>© {new Date().getFullYear()} {PROFILE.name}</p>
+        </div>
+      </footer>
     </>
   );
 }

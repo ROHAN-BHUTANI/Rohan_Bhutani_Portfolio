@@ -9,7 +9,7 @@ export default function ActTitle({ act, word, line }: { act: string; word: strin
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const x = useTransform(scrollYProgress, [0, 1], ["12%", "-28%"]);
   return (
-    <div ref={ref} aria-hidden="true" className="relative z-10 flex h-[9svh] items-end overflow-hidden md:h-[11svh]">
+    <div ref={ref} aria-hidden="true" className="relative z-10 hidden h-[9svh] items-end overflow-hidden md:flex">
       <motion.p style={{ x: reduce ? 0 : x }} className="outline-text whitespace-nowrap font-display text-[clamp(2.5rem,10vw,6rem)] font-bold uppercase leading-none tracking-tight">
         {word}
       </motion.p>

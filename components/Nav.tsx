@@ -31,6 +31,7 @@ export default function Nav() {
       <nav aria-label="Primary" className="mx-3 mt-3 flex items-center justify-between gap-2 rounded-full border border-line/15 bg-surface/90 px-4 py-1.5 backdrop-blur-md lg:mx-auto lg:max-w-6xl">
         <a href="#top" className="flex min-h-11 min-w-0 items-center truncate font-display text-xs font-semibold uppercase tracking-[0.14em] sm:text-base sm:tracking-[0.18em]">
           {PROFILE.name}
+          <span className="ml-3 hidden text-[11px] font-normal normal-case tracking-normal text-muted xl:inline">{PROFILE.role}</span>
         </a>
         <ul className="hidden items-center gap-1 md:flex">
           {NAV.map((n) => (

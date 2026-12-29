@@ -50,10 +50,11 @@ export default function Figure({ greet = false, className = "" }: { greet?: bool
       </div>
       {greet && (
         <motion.p
-          initial={reduce ? false : { opacity: 0, y: 8, scale: 0.95 }}
-          animate={open || reduce ? { opacity: 1, y: 0, scale: 1 } : undefined}
-          transition={{ delay: 1.8, duration: 0.6 }}
-          className="absolute left-0 top-[8%] z-10 rounded-2xl rounded-br-sm border border-line/20 bg-surface/85 px-4 py-2 text-sm font-medium backdrop-blur-md sm:-left-4">
+          aria-hidden="true"
+          initial={{ opacity: 0, y: 8 }}
+          animate={open && !reduce ? { opacity: [0, 1, 1, 0], y: [8, 0, 0, 0] } : { opacity: 0 }}
+          transition={{ delay: 0.6, duration: 4.5, times: [0, 0.1, 0.8, 1] }}
+          className="pointer-events-none absolute left-0 top-[8%] z-10 hidden md:block rounded-2xl rounded-br-sm border border-line/20 bg-surface/85 px-4 py-2 text-sm font-medium backdrop-blur-md sm:-left-4">
           Hi, I&apos;m Rohan.
         </motion.p>
       )}

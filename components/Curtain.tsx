@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { stage } from "@/lib/stage";
+import { PROFILE } from "@/lib/content";
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -72,6 +73,8 @@ export default function Curtain() {
       const t = setTimeout(finish, 0);
       return () => clearTimeout(t);
     }
+    // Once per session: mark it as seen now, so a reload mid-intro never shows it again.
+    try { sessionStorage.setItem("curtain-skipped", "1"); } catch { /* storage unavailable */ }
     apply(0);
     document.documentElement.style.overflow = "hidden";
     locked().forEach((el) => el.setAttribute("inert", ""));
@@ -125,13 +128,14 @@ export default function Curtain() {
 
   return (
     <div ref={wrap} className="curtain fixed inset-0 z-[90] select-none" aria-label="Opening title card" role="region">
+      <div aria-hidden="true" className="curtain-veil absolute inset-0" />
       <div ref={card} className="absolute inset-x-0 top-0 flex h-[100svh] flex-col items-center justify-center px-6 text-center text-[#f4efe6] will-change-transform">
         <p className="fade-in font-mono text-xs uppercase tracking-[0.5em] text-[#ffd9a0] [animation-delay:.3s]">Hello.</p>
         <h1 className="fade-in mt-6 font-display text-[clamp(2.6rem,9vw,7rem)] font-semibold uppercase leading-none tracking-[0.12em] [animation-delay:.7s]">
           Rohan Bhutani
         </h1>
         <p className="fade-in mt-6 max-w-xl text-sm uppercase tracking-[0.28em] text-[#e8e2f5] [animation-delay:1.1s] sm:text-base">
-          Software engineer · Backend systems, data &amp; applied ML
+          {PROFILE.role}<br />Backend systems, data &amp; applied ML
         </p>
       </div>
       <button

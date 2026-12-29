@@ -2,8 +2,8 @@ import Reveal from "./Reveal";
 
 export default function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 py-6 sm:px-8 md:py-8">
-      <Reveal from="left" className="mb-5 md:mb-7">
+    <section id={id} aria-labelledby={`${id}-h`} className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 py-4 sm:px-8 md:py-5">
+      <Reveal from="left" className="mb-4 md:mb-5">
         <h2 id={`${id}-h`} className="-ml-4 inline-block rounded-2xl bg-surface/90 px-4 py-1 backdrop-blur-sm font-display text-4xl font-semibold uppercase tracking-[0.08em] sm:text-5xl">{title}</h2>
         <span aria-hidden="true" className="mt-4 block h-px w-24 bg-accent" />
       </Reveal>

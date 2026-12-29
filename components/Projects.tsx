@@ -44,12 +44,13 @@ export default function Projects() {
         {PROJECTS.map((x, i) => (
           <li key={x.id} className="snap-start">
             <button type="button" aria-pressed={sel === x.id} onClick={() => setSel(x.id)}
-              className={`poster group relative flex h-72 w-60 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 sm:w-64 ${sel === x.id ? "border-accent shadow-[0_0_40px_-8px_rgb(var(--accent)/.7)]" : "border-line/20 hover:-translate-y-1 hover:border-accent/60"}`}>
+              className={`poster group relative flex h-52 w-60 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 sm:h-60 sm:w-64 ${sel === x.id ? "border-accent shadow-[0_0_40px_-8px_rgb(var(--accent)/.7)]" : "border-line/20 hover:-translate-y-1 hover:border-accent/60"}`}>
               <span aria-hidden="true" className="poster-art" style={{ ["--h" as string]: i * 62 }} />
               <span className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-white">{x.tag}</span>
               <span className="relative">
-                <span className="block font-display text-4xl font-bold leading-none text-white">{x.poster}</span>
-                <span className="mt-3 block font-display text-lg font-semibold leading-tight text-white">{x.title}</span>
+                <span className="block font-display text-3xl font-bold leading-none text-white">{x.poster}</span>
+                <span className="mt-2 block font-display text-base font-semibold leading-tight text-white">{x.title}</span>
+                <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.15em] text-white/85">{x.access}</span>
               </span>
             </button>
           </li>
@@ -64,7 +65,7 @@ export default function Projects() {
             <h3 className="font-display text-2xl font-semibold sm:text-3xl">{p.title}</h3>
             <span className="rounded-full border border-line/30 px-3 py-0.5 text-xs text-muted">{p.tag}</span>
           </div>
-          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+          <dl className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3">
             {([["Problem", p.problem], ["Approach", p.approach], ["Result", p.result]] as const).map(([k, v]) => (
               <div key={k} className="rounded-xl border border-line/20 bg-bg/60 p-3">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">{k}</dt>
@@ -79,6 +80,11 @@ export default function Projects() {
             </ul>
             <Flow id={p.id} />
           </details>
+          {p.evidence && (
+            <p className="mt-4 break-words text-sm"><strong className="font-semibold">{p.id === "raft" ? "How to verify: " : "Evidence: "}</strong>
+              {p.evidence.split("`").map((t, i) => (i % 2 ? <code key={i} className="rounded bg-fg/10 px-1 font-mono text-[0.85em]">{t}</code> : t))}
+            </p>
+          )}
           {p.note && <p className="mt-4 rounded-xl bg-accent/10 px-4 py-2.5 font-mono text-sm">{p.note}</p>}
           {p.id === "raft" && <BenchChart />}
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">

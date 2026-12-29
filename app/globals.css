@@ -67,6 +67,10 @@ body { overflow-x: clip; }
 @keyframes fadeIn { to { opacity: 1; } }
 .bob { animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(4px); } }
+html[data-skip] .curtain { display: none !important; }
+/* Opaque veil on the title card: hides the page behind it on first paint, then lets the silk show through. */
+.curtain-veil { background: linear-gradient(#1a1230, #2a1a3c); animation: veilOut .7s ease .5s forwards; pointer-events: none; }
+@keyframes veilOut { to { opacity: 0; } }
 .curtain-handle { animation: glow 2.4s ease-in-out infinite; cursor: grab; }
 .curtain-handle:active { cursor: grabbing; }
 @keyframes glow { 50% { box-shadow: 0 0 28px 2px rgb(255 217 160 / .45); } }
