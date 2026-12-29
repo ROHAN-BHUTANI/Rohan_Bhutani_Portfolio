@@ -55,7 +55,7 @@ export default function Home() {
       <ActTitle act="Act II" word="The Work" line="Where it ships" />
       <Section id="experience" title="Experience">
         <ol className="relative space-y-6 border-l border-line/30 pl-6 sm:pl-10">
-          {EXPERIENCE.map((e, i) => (
+          {EXPERIENCE.filter((e) => e.points.length > 0).map((e, i) => (
             <li key={e.org} className="relative">
               <span aria-hidden="true" className={`absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-accent sm:-left-[47px] ${e.current ? "bg-accent pulse-dot" : "bg-bg"}`} />
               <Reveal from={i % 2 ? "right" : "left"}>
@@ -79,14 +79,27 @@ export default function Home() {
             </li>
           ))}
         </ol>
+        <Reveal className="mt-5">
+          <Spotlight className="p-4 sm:p-5">
+            <h3 className="font-display text-lg font-semibold text-accent">Also</h3>
+            <ul className="mt-2 space-y-2">
+              {EXPERIENCE.filter((e) => e.points.length === 0).map((e) => (
+                <li key={e.org} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <span><span className="font-semibold">{e.org}</span> <span className="text-muted">· {e.role}</span></span>
+                  <span className="font-mono text-xs text-muted">{e.when}</span>
+                </li>
+              ))}
+            </ul>
+          </Spotlight>
+        </Reveal>
       </Section>
 
       <ActTitle act="Act III" word="Projects" line="Now showing" />
       <Section id="projects" title="Projects">
         <Projects />
-        <Reveal className="mt-16">
+        <Reveal className="mt-8">
           <h3 className="mb-2 inline-block rounded-xl bg-surface/60 px-3 py-1 font-display text-2xl font-semibold uppercase tracking-[0.08em] backdrop-blur-sm">The cluster</h3>
-          <p className="mb-4 max-w-2xl rounded-xl bg-surface/70 px-4 py-2 text-fg/90 backdrop-blur-sm">Kill the leader and watch the followers elect a new one. This is what the fault-injection tests check in the Raft key-value store.</p>
+          <p className="mb-4 max-w-2xl rounded-xl bg-surface/90 px-4 py-2 text-fg/90 backdrop-blur-sm">Kill the leader and watch the followers elect a new one. This is what the fault-injection tests check in the Raft key-value store.</p>
           <LazyRaft />
         </Reveal>
       </Section>
@@ -94,7 +107,7 @@ export default function Home() {
       <ActTitle act="Act IV" word="Toolkit" line="What it runs on" />
       <Section id="skills" title="Skills">
         <Reveal>
-          <div className="card p-5 sm:p-8"><SkillGraph /></div>
+          <div className="card mx-auto max-w-2xl p-4 sm:p-6"><SkillGraph /></div>
         </Reveal>
         <Reveal className="mt-6" delay={0.1}>
           <Spotlight className="p-5">
@@ -104,16 +117,13 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      <ActTitle act="Act V" word="Verses" line="After the code" />
       <Section id="writing" title="Writing">
         <Reveal from="left">
-          <Spotlight className="max-w-2xl p-6 sm:p-8">
-            <p className="font-mono text-xs text-accent">{BOOK.kind}</p>
-            <h3 className="mt-1 font-display text-3xl font-semibold">{BOOK.title}</h3>
-            <p className="mt-1 text-muted">{BOOK.tagline}</p>
-            <p className="mt-3 text-fg/90">{BOOK.blurb}</p>
-            <p className="mt-3 text-sm text-muted">By {BOOK.authors}. {BOOK.meta}.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
+          <Spotlight className="max-w-2xl p-4 sm:p-5">
+            <p className="font-mono text-xs text-accent">{BOOK.kind} · beyond code</p>
+            <h3 className="mt-1 font-display text-xl font-semibold">{BOOK.title} <span className="text-base font-normal text-muted">by {BOOK.authors}</span></h3>
+            <p className="mt-1 text-sm text-muted">{BOOK.meta}.</p>
+            <div className="mt-3 flex flex-wrap gap-3">
               <a href={BOOK.href} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
                 View on Pothi <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
               </a>
@@ -138,9 +148,9 @@ export default function Home() {
             <p className="mt-3 text-sm text-muted">{PROFILE.location}</p>
           </div>
         </Reveal>
-        <div className="h-[46svh] md:h-[62svh]"><Figure /></div>
+        <div className="h-[34svh] md:h-[44svh]"><Figure /></div>
         </div>
-        <footer className="mt-16 max-w-3xl rounded-xl bg-surface/70 p-4 text-xs leading-relaxed text-muted backdrop-blur-sm">
+        <footer className="mt-8 max-w-3xl rounded-xl bg-surface/90 p-4 text-xs leading-relaxed text-muted backdrop-blur-sm">
           <p className="font-mono uppercase tracking-[0.3em] text-fg">End credits</p>
           <p className="mt-2">
             Written and designed by Rohan Bhutani. Built with Next.js, React, Tailwind CSS, Framer Motion and three.js (all MIT licensed). The silk and sky shader is original to this site; ideas from the wider creative-web community (layered cloth, scroll-driven light) informed it, with no code copied.

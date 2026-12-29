@@ -599,6 +599,7 @@ export default function Scene() {
     let gen = 0;
     const queue: (() => void)[] = [];
     let pumping = 0;
+    let started = false;
     const pump = () => {
       pumping = 0;
       const job = queue.shift();
@@ -606,7 +607,7 @@ export default function Scene() {
     };
     const enqueue = (jobs: (() => void)[]) => {
       queue.push(...jobs);
-      if (!pumping) pumping = window.setTimeout(pump, 0);
+      if (started && !pumping) pumping = window.setTimeout(pump, 0);
     };
     enqueue([
       () => {
@@ -622,10 +623,12 @@ export default function Scene() {
       },
       () => { sp.moon = moonSprite(176); },
       ...[0, 1, 2].map((shape) => () => { sp.clouds[shape] = CLOUD_PAL.map((p) => cloudSprite(31 + shape * 7, p)); }),
-      () => { spReady = true; kick(); photoTimer = window.setTimeout(loadPhotos, 3200); },
+      () => { spReady = true; kick(); photoTimer = window.setTimeout(loadPhotos, 2500); },
     ]);
-    clearTimeout(pumping);
-    pumping = window.setTimeout(pump, 900); // start after load so it never competes with first paint
+    // start when the browser is idle (never competes with first paint or hydration)
+    const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o: { timeout: number }) => number }).requestIdleCallback;
+    const startPump = () => { started = true; if (!pumping) pumping = window.setTimeout(pump, 0); };
+    if (idle) idle(startPump, { timeout: 2500 }); else window.setTimeout(startPump, 1500);
 
     let W = 0, H = 0, dpr = 1, s = 1;
     let plate: Plate | null = null;
@@ -690,17 +693,17 @@ export default function Scene() {
       buildPlate();
       const r = rng(77);
       const mobile = small.matches;
-      cl = Array.from({ length: mobile ? 4 : 8 }, (_, i) => ({
+      cl = Array.from({ length: mobile ? 3 : 8 }, (_, i) => ({
         shape: i % 3, x: r() * (W + 520), y: H * (0.06 + r() * 0.34), sc: 0.6 + r() * 0.9,
         v: 4 + r() * 9, d: 0.4 + r() * 0.8, front: i < 2,
       }));
-      birds = Array.from({ length: mobile ? 3 : 6 }, () => ({
+      birds = Array.from({ length: mobile ? 2 : 6 }, () => ({
         x: r() * W, y: H * (0.1 + r() * 0.3), v: 40 + r() * 40, ph: r() * TAU, sz: (6 + r() * 5) * s, wob: r() * TAU,
       }));
-      motes = Array.from({ length: mobile ? 28 : 70 }, () => ({
+      motes = Array.from({ length: mobile ? 14 : 70 }, () => ({
         x: r() * W, y: H * (0.1 + r() * 0.85), vx: (r() - 0.5) * 6, vy: -(2 + r() * 8), r: 0.6 + r() * 1.8, ph: r() * TAU, sp: 0.6 + r() * 1.4,
       }));
-      stars = Array.from({ length: mobile ? 90 : 230 }, () => ({
+      stars = Array.from({ length: mobile ? 60 : 230 }, () => ({
         x: r() * W, y: r() * H * 0.62, r: 0.4 + Math.pow(r(), 4) * 1.5, th: r(), ph: r() * TAU, sp: 1 + r() * 3,
       }));
     };

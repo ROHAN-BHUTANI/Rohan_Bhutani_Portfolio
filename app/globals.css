@@ -43,17 +43,17 @@ body { overflow-x: clip; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-.card { position: relative; border: 1px solid rgb(var(--line) / .16); border-radius: 1.25rem; background: rgb(var(--surface) / .82); overflow: hidden;
+.card { position: relative; border: 1px solid rgb(var(--line) / .16); border-radius: 1.25rem; background: rgb(var(--surface) / .93); overflow: hidden;
   backdrop-filter: blur(12px); transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .3s, background-color .7s, color .7s; }
 .card::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent) / .16), transparent 70%); }
 .card:hover { border-color: rgb(var(--accent) / .5); }
 .card:hover::before { opacity: 1; }
 .chip { border: 1px solid rgb(var(--line) / .25); border-radius: 9999px; padding: .2rem .75rem; font-size: .8rem; color: rgb(var(--muted)); background: rgb(var(--bg) / .5); }
-.btn { display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.4rem; font-weight: 600; transition: transform .25s, background-color .7s, color .7s, border-color .3s; }
+.btn { min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; border-radius: 9999px; padding: .75rem 1.4rem; font-weight: 600; transition: transform .25s, background-color .7s, color .7s, border-color .3s; }
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: rgb(var(--accent)); color: rgb(var(--bg)); }
-.btn-ghost { border: 1px solid rgb(var(--line) / .35); background: rgb(var(--surface) / .6); }
+.btn-ghost { border: 1px solid rgb(var(--line) / .35); background: rgb(var(--surface) / .9); }
 .btn-ghost:hover { border-color: rgb(var(--accent)); }
 
 .poster-art { position: absolute; inset: 0; z-index: 0;
@@ -84,3 +84,4 @@ body { overflow-x: clip; }
 .film-vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgb(0 0 0 / var(--vig, .16)) 125%); }
 :root[data-tone="dark"] { --vig: .42; }
 @keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-32px,18px); } 40% { transform: translate(24px,-40px); } 60% { transform: translate(-48px,-12px); } 80% { transform: translate(36px,44px); } }
+@media (max-width: 767px) { .film-grain { animation: none; } }

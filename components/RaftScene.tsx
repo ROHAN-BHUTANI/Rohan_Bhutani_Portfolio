@@ -139,7 +139,7 @@ export default function RaftScene() {
 
   return (
     <div className="card overflow-hidden">
-      <div ref={host} className="h-[340px] w-full sm:h-[420px]" role="img" aria-label="3D illustration of a three node Raft cluster with a leader sending heartbeats to two followers" />
+      <div ref={host} className="h-[220px] w-full sm:h-[260px]" role="img" aria-label="3D illustration of a three node Raft cluster with a leader sending heartbeats to two followers" />
       {!ok && <p className="p-6 text-muted">3D is not available on this device. The diagram above describes the same cluster.</p>}
       <div className="flex flex-wrap items-center gap-3 border-t border-line/15 p-4">
         <button type="button" className="btn btn-primary !py-2 text-sm" onClick={() => api.current?.kill()}>Kill the leader</button>

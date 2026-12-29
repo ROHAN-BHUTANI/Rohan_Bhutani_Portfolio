@@ -10,6 +10,7 @@ export default function Curtain() {
   const wrap = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLButtonElement>(null);
+  const skip = useRef<HTMLButtonElement>(null);
   const c = useRef(0);
   const anim = useRef(0);
   const drag = useRef<{ y0: number; c0: number; moved: number } | null>(null);
@@ -24,11 +25,13 @@ export default function Curtain() {
     // Only the part of the page above the sheet's edge is visible while the curtain is closed.
     const clip = `polygon(0 0, 100% 0, 100% ${Math.max(0, (0.06 + 1.04 * v) * h - 28).toFixed(1)}px, 0 ${Math.max(0, (0.06 + 1.04 * v) * h - 28).toFixed(1)}px)`;
     document.querySelectorAll<HTMLElement>("main, header").forEach((el) => (el.style.clipPath = v >= 1 ? "" : clip));
+    if (skip.current) { skip.current.style.opacity = v > 0.02 ? "0" : "1"; skip.current.style.pointerEvents = v > 0.02 ? "none" : "auto"; }
     if (handle.current) handle.current.style.top = `${((0.06 + 1.04 * v) * h + 18).toFixed(1)}px`;
   }, []);
 
   const finish = useCallback(() => {
     stage.open = true;
+    try { sessionStorage.setItem("curtain-skipped", "1"); } catch { /* storage unavailable */ }
     window.dispatchEvent(new Event("stage"));
     setOpen(true);
   }, []);
@@ -62,7 +65,9 @@ export default function Curtain() {
   useEffect(() => {
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const locked = () => document.querySelectorAll("main, header, .skip-link");
-    if (window.location.hash.length > 1) {
+    let remembered = false;
+    try { remembered = sessionStorage.getItem("curtain-skipped") === "1"; } catch { /* storage unavailable */ }
+    if (window.location.hash.length > 1 || remembered) {
       apply(1);
       const t = setTimeout(finish, 0);
       return () => clearTimeout(t);
@@ -83,6 +88,8 @@ export default function Curtain() {
     const onTm = (e: TouchEvent) => {
       if (Math.abs(e.touches[0].clientY - ty) > 50 && !drag.current) pull();
     };
+    // Never gate a visitor for long: the sheet pulls itself away after a short pause if nobody touched it.
+    const auto = setTimeout(() => { if (!drag.current && c.current === 0) pull(); }, 4500);
     const onResize = () => apply(c.current);
     const onHash = () => {
       cancelAnimationFrame(anim.current);
@@ -102,6 +109,7 @@ export default function Curtain() {
       window.removeEventListener("touchmove", onTm);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("hashchange", onHash);
+      clearTimeout(auto);
       cancelAnimationFrame(anim.current);
     };
   }, [apply, finish, pull]);
@@ -154,8 +162,8 @@ export default function Curtain() {
         <span aria-hidden="true" className="mr-2 inline-block bob">↓</span>
         Pull down to enter
       </button>
-      <button type="button" onClick={() => { if (!stage.open) to(1, 450); }}
-        className="absolute bottom-[5svh] left-1/2 -translate-x-1/2 rounded-full border border-[#ffd9a0]/40 bg-black/30 px-5 py-2 text-xs uppercase tracking-[0.25em] text-[#fff3dc] backdrop-blur-sm">
+      <button ref={skip} type="button" onClick={() => { if (!stage.open) to(1, 450); }}
+        className="absolute right-4 top-4 min-h-[44px] rounded-full border border-[#ffd9a0]/40 bg-black/40 px-5 py-2 text-xs uppercase tracking-[0.25em] text-[#fff3dc] backdrop-blur-sm transition-opacity">
         Skip intro
       </button>
     </div>

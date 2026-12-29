@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-const RaftScene = dynamic(() => import("./RaftScene"), { ssr: false, loading: () => <div className="card h-[340px]" /> });
+const RaftScene = dynamic(() => import("./RaftScene"), { ssr: false, loading: () => <div className="card h-[220px] sm:h-[260px]" /> });
 
 /** Mounts the three.js scene only when it is near the viewport. */
 export default function LazyRaft() {
@@ -13,5 +13,5 @@ export default function LazyRaft() {
     io.observe(ref.current!);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref}>{near ? <RaftScene /> : <div className="card h-[340px]" />}</div>;
+  return <div ref={ref}>{near ? <RaftScene /> : <div className="card h-[220px] sm:h-[260px]" />}</div>;
 }

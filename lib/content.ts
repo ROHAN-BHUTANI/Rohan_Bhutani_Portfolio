@@ -36,7 +36,7 @@ export const EXPERIENCE = [
     when: "15 Dec 2026 to Present",
     current: true,
     points: [
-      "Optimizing the API behind the learner coding-problem page (baseline response time about 11.7 s). The pull request is raised and has passed QA review; production release is pending.",
+      "Optimizing the API behind the learner coding-problem page (baseline response time about 11.7 s). The pull request is raised and in QA; production release is pending.",
       "Working with other developers on a new React learner portal (LMS) that replaces the Django-based LMS.",
     ],
   },
@@ -44,7 +44,7 @@ export const EXPERIENCE = [
     org: "JPMorganChase, Code for Good",
     role: "Backend Developer, cross-campus team",
     when: "June 2025, Mumbai",
-    badge: "Finalist: one of about 180 from 60,000+ applicants",
+    badge: "Finalist",
     points: [
       "Built and integrated 11+ REST APIs and a tracker data model on Flask and MongoDB Atlas, connecting a nonprofit tracker end to end with a Telegram bot.",
     ],
@@ -66,6 +66,9 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     id: "raft",
+    problem: "Keep a key-value store from losing an acknowledged write when a node fails.",
+    approach: "3-node Raft cluster on hashicorp/raft and BoltDB, with snapshots, leader redirect and linearizable reads.",
+    result: "3-node quorum writes 840 to 1168 ops/s vs 2.0k to 2.4k for 1 node (laptop, local, fsync per commit). Fault-injection tests green under the race detector on 3 consecutive runs.",
     poster: "3-node Raft",
     title: "Replicated TTL Key-Value Store",
     tag: "Go · Raft",
@@ -79,12 +82,15 @@ export const PROJECTS = [
     ],
     note: "The Raft replication work lives on the feat/raft-replication branch.",
     links: [
-      { label: "Repository", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service" },
-      { label: "Raft branch", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service/tree/feat/raft-replication" },
+      { label: "Raft code (feat/raft-replication branch)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service/tree/feat/raft-replication" },
+      { label: "Repository (main)", href: "https://github.com/ROHAN-BHUTANI/ttl-kv-service" },
     ],
   },
   {
     id: "recoup",
+    problem: "Stop an AI agent from taking unsafe actions in payment recovery.",
+    approach: "The agent proposes; a deterministic policy engine alone approves. Malformed AI output is escalated, never executed.",
+    result: "Verified with 32 pytest tests (synthetic data).",
     poster: "32 pytest tests",
     title: "Recoup: Payment-Recovery AI Agent",
     tag: "Razorpay AI Buildathon",
@@ -97,6 +103,9 @@ export const PROJECTS = [
   },
   {
     id: "meditriage",
+    problem: "Many medical datasets with no shared schema and a risk of leaked evaluation data.",
+    approach: "Unified 13+ datasets under one routing and severity schema, with deduplication and leakage-aware preprocessing, for a dual-head model.",
+    result: "English, Hindi and Hinglish triage served through a Dockerized FastAPI endpoint with a rule-based safety layer (ongoing research).",
     poster: "13+ datasets",
     title: "MediTriageAI Data Engine",
     tag: "Research, ongoing",
@@ -108,6 +117,9 @@ export const PROJECTS = [
   },
   {
     id: "aidroute",
+    problem: "Pick a sensible emergency route when roads are blocked by a disaster.",
+    approach: "Flask and NetworkX score routes on distance, traffic and disaster impact; a disaster simulation triggers re-routing; Gemini explains, with a deterministic fallback.",
+    result: "Chooses a hospital with an ETA and risk level, shown on a Next.js and Leaflet map (prototype).",
     poster: "Risk-aware routing",
     title: "AIDRoute: Emergency Routing",
     tag: "Prototype",
@@ -121,6 +133,9 @@ export const PROJECTS = [
   },
   {
     id: "neural",
+    problem: "Brain-MRI decision support.",
+    approach: "A prototype built with a team.",
+    result: "The team took 1st place.",
     poster: "1st place",
     title: "Neural Nexus 2.0",
     tag: "1st place, team",
@@ -146,7 +161,7 @@ export const SKILLS = [
 export const CERTS = [
   "AWS Cloud Quest: Cloud Practitioner (2025)",
   "SAP Certified Associate, Business Data Cloud (2026)",
-  "PwC GenAI (97/100)",
+  "PwC GenAI",
 ];
 
 export const EDUCATION = {

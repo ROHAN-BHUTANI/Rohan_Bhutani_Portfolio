@@ -31,7 +31,7 @@ export default function SkillGraph() {
         {GRAPH_PROJECTS.map((p) => (
           <button key={p.id} type="button" aria-pressed={proj === p.id}
             onClick={() => { setProj(proj === p.id ? null : p.id); setSkill(null); }}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${proj === p.id || activeProjects.includes(p.id) ? "border-accent bg-accent text-bg" : "border-line/30 bg-surface/60 hover:border-accent"}`}>
+            className={`min-h-[44px] rounded-full border px-4 py-1.5 text-sm transition-colors ${proj === p.id || activeProjects.includes(p.id) ? "border-accent bg-accent text-bg" : "border-line/30 bg-surface/90 hover:border-accent"}`}>
             {p.label}
           </button>
         ))}

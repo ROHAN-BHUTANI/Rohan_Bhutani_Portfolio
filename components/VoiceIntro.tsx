@@ -40,11 +40,14 @@ export default function VoiceIntro({ hasAudio }: { hasAudio: boolean }) {
         <audio ref={audio} src={SRC} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onEnded={() => { setPlaying(false); setIdx(-1); }} onTimeUpdate={onTime} />
       )}
-      <p className="mt-4 leading-relaxed" aria-label="Intro transcript">
-        {VOICE_SCRIPT.map((s, i) => (
-          <span key={i} className={`transition-colors ${idx === i ? "rounded bg-accent/25" : ""}`}>{s} </span>
-        ))}
-      </p>
+      <details open={playing || !available ? true : undefined} className="mt-2">
+        <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-accent">Read the intro transcript</summary>
+        <p className="leading-relaxed" aria-label="Intro transcript">
+          {VOICE_SCRIPT.map((s, i) => (
+            <span key={i} className={`transition-colors ${idx === i ? "rounded bg-accent/25" : ""}`}>{s} </span>
+          ))}
+        </p>
+      </details>
     </div>
   );
 }

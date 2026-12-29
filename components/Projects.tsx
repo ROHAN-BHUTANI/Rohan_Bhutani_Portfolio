@@ -34,10 +34,10 @@ export default function Projects() {
   return (
     <div>
       <div className="mb-3 flex items-center justify-between">
-        <p className="rounded-full bg-surface/70 px-3 py-1 font-mono text-xs uppercase tracking-[0.3em] text-fg">Now showing</p>
+        <p className="rounded-full bg-surface/90 px-3 py-1 font-mono text-xs uppercase tracking-[0.3em] text-fg">Now showing</p>
         <div className="hidden gap-2 md:flex">
-          <button type="button" aria-label="Scroll projects left" onClick={() => scroll(-1)} className="h-9 w-9 rounded-full border border-line/30 bg-surface/60">←</button>
-          <button type="button" aria-label="Scroll projects right" onClick={() => scroll(1)} className="h-9 w-9 rounded-full border border-line/30 bg-surface/60">→</button>
+          <button type="button" aria-label="Scroll projects left" onClick={() => scroll(-1)} className="h-11 w-11 rounded-full border border-line/30 bg-surface/90">←</button>
+          <button type="button" aria-label="Scroll projects right" onClick={() => scroll(1)} className="h-11 w-11 rounded-full border border-line/30 bg-surface/90">→</button>
         </div>
       </div>
       <ul ref={row} className="no-scrollbar -mx-5 flex snap-x gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8" aria-label="Projects">
@@ -64,11 +64,22 @@ export default function Projects() {
             <h3 className="font-display text-2xl font-semibold sm:text-3xl">{p.title}</h3>
             <span className="rounded-full border border-line/30 px-3 py-0.5 text-xs text-muted">{p.tag}</span>
           </div>
-          <ul className="mt-4 list-disc space-y-2.5 pl-5 text-fg/90 marker:text-accent">
-            {p.points.map((pt) => <li key={pt}>{pt}</li>)}
-          </ul>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+            {([["Problem", p.problem], ["Approach", p.approach], ["Result", p.result]] as const).map(([k, v]) => (
+              <div key={k} className="rounded-xl border border-line/20 bg-bg/60 p-3">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-accent">{k}</dt>
+                <dd className="mt-1 text-sm leading-snug">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <details className="mt-4 group">
+            <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-accent">More detail</summary>
+            <ul className="mt-2 list-disc space-y-2.5 pl-5 text-fg/90 marker:text-accent">
+              {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
+            <Flow id={p.id} />
+          </details>
           {p.note && <p className="mt-4 rounded-xl bg-accent/10 px-4 py-2.5 font-mono text-sm">{p.note}</p>}
-          <Flow id={p.id} />
           {p.id === "raft" && <BenchChart />}
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tech stack">
             {p.stack.map((s) => <li key={s} className="chip">{s}</li>)}
