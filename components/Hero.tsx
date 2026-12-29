@@ -41,9 +41,17 @@ export default function Hero() {
         </motion.p>
         <motion.p className="mt-5 max-w-xl rounded-2xl bg-surface/60 px-5 py-3 text-sm leading-relaxed text-fg backdrop-blur-sm sm:text-base"
           initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 1.5, duration: 1 }}>
-          Currently backend SDE intern at Interview Kickstart. Class of 2027, B.Tech CSE.
+          Currently backend SDE intern at Interview Kickstart. Class of 2027, B.Tech CSE. Open to backend and software engineering roles.
         </motion.p>
-        <motion.a href="#about" className="mt-12 font-mono text-xs uppercase tracking-[0.4em] text-fg"
+        <motion.div className="mt-5 flex flex-wrap justify-center gap-2.5 md:justify-start"
+          initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 1.7, duration: 1 }}>
+          <a href={`mailto:${PROFILE.email}`} className="btn btn-primary !px-5 !py-2.5 text-sm">Email me</a>
+          {PROFILE.resume && <a href={PROFILE.resume} download className="btn btn-ghost !px-5 !py-2.5 text-sm">Resume (PDF)</a>}
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-ghost !px-5 !py-2.5 text-sm">GitHub<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost !px-5 !py-2.5 text-sm">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href="#projects" className="btn btn-ghost !px-5 !py-2.5 text-sm">See projects</a>
+        </motion.div>
+        <motion.a href="#about" className="mt-8 hidden rounded-full bg-surface/60 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.4em] text-fg backdrop-blur-sm sm:inline-block"
           initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 2, duration: 1 }}>
           Scroll <span aria-hidden="true" className="inline-block bob">↓</span>
           <span className="sr-only"> to continue</span>

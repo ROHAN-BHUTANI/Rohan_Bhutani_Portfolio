@@ -129,7 +129,7 @@ export default function Curtain() {
       <button
         ref={handle}
         type="button"
-        aria-label="Pull the curtain down to enter the portfolio"
+        aria-label="Pull down to enter the portfolio"
         onClick={() => {
           if (!drag.current || drag.current.moved < 6) pull();
         }}
@@ -153,6 +153,10 @@ export default function Curtain() {
       >
         <span aria-hidden="true" className="mr-2 inline-block bob">↓</span>
         Pull down to enter
+      </button>
+      <button type="button" onClick={() => { if (!stage.open) to(1, 450); }}
+        className="absolute bottom-[5svh] left-1/2 -translate-x-1/2 rounded-full border border-[#ffd9a0]/40 bg-black/30 px-5 py-2 text-xs uppercase tracking-[0.25em] text-[#fff3dc] backdrop-blur-sm">
+        Skip intro
       </button>
     </div>
   );

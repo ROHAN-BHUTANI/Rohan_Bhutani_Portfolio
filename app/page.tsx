@@ -85,7 +85,7 @@ export default function Home() {
       <Section id="projects" title="Projects">
         <Projects />
         <Reveal className="mt-16">
-          <h3 className="mb-2 font-display text-2xl font-semibold uppercase tracking-[0.08em]">The cluster</h3>
+          <h3 className="mb-2 inline-block rounded-xl bg-surface/60 px-3 py-1 font-display text-2xl font-semibold uppercase tracking-[0.08em] backdrop-blur-sm">The cluster</h3>
           <p className="mb-4 max-w-2xl rounded-xl bg-surface/70 px-4 py-2 text-fg/90 backdrop-blur-sm">Kill the leader and watch the followers elect a new one. This is what the fault-injection tests check in the Raft key-value store.</p>
           <LazyRaft />
         </Reveal>
@@ -144,6 +144,9 @@ export default function Home() {
           <p className="font-mono uppercase tracking-[0.3em] text-fg">End credits</p>
           <p className="mt-2">
             Written and designed by Rohan Bhutani. Built with Next.js, React, Tailwind CSS, Framer Motion and three.js (all MIT licensed). The silk and sky shader is original to this site; ideas from the wider creative-web community (layered cloth, scroll-driven light) informed it, with no code copied.
+          </p>
+          <p className="mt-2">
+            Skyline photo by Chris DeSort via Unsplash (Unsplash License). Moon imagery: NASA/GSFC/Arizona State University, Lunar Reconnaissance Orbiter Camera full-Moon mosaic (public domain). Both are graded and layered in the browser.
           </p>
           <p className="mt-2">© {new Date().getFullYear()} {PROFILE.name}</p>
         </footer>

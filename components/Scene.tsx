@@ -151,12 +151,20 @@ const MARIA: [number, number, number][] = [
   [0.5, 0.22, 0.13], // Fecunditatis
 ];
 
-function moonSprite(size = 176) {
+function moonSprite(size = 176, base?: HTMLImageElement) {
   const c = canvasOf(size, size);
   const g = ctx2(c);
+  const R = size / 2 - 1.5;
+  if (base) {
+    // real LRO photomosaic (NASA, public domain): keep its maria and highlands, add a warm tint
+    g.drawImage(base, 0, 0, size, size);
+    g.globalCompositeOperation = "multiply";
+    g.fillStyle = "rgb(246,238,218)";
+    g.fillRect(0, 0, size, size);
+    g.globalCompositeOperation = "source-over";
+  } else {
   const noise = makeNoise(7);
   const img = g.createImageData(size, size);
-  const R = size / 2 - 1.5;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const ux = (x - size / 2) / R, uy = (y - size / 2) / R;
@@ -180,6 +188,7 @@ function moonSprite(size = 176) {
     }
   }
   g.putImageData(img, 0, 0);
+  }
 
   // craters: shadowed floor, bright lit rim on the upper-left, dark inner wall on the lower-right
   const r = rng(21);
@@ -197,7 +206,7 @@ function moonSprite(size = 176) {
     g.strokeStyle = `rgba(30,32,42,${0.38 * strength})`;
     g.beginPath(); g.arc(x, y, rad * 0.8, Math.PI * 1.8, Math.PI * 2.7); g.stroke();
   };
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < (base ? 40 : 90); i++) {
     const a = r() * TAU, d = Math.sqrt(r()) * 0.93;
     const rad = (1.6 + Math.pow(r(), 3.2) * 13) * (size / 256);
     crater(Math.cos(a) * d, Math.sin(a) * d, rad, 0.55 + r() * 0.45);
@@ -217,8 +226,10 @@ function moonSprite(size = 176) {
     gl.addColorStop(0, "rgba(255,255,250,0.85)"); gl.addColorStop(1, "rgba(255,255,250,0)");
     g.fillStyle = gl; g.beginPath(); g.arc(x, y, 7, 0, TAU); g.fill();
   };
-  ray(-0.1, 0.62, 26, 70);
-  ray(-0.22, -0.02, 14, 34);
+  if (!base) {
+    ray(-0.1, 0.62, 26, 70);
+    ray(-0.22, -0.02, 14, 34);
+  }
 
   // sphere: limb darkening + a soft terminator, then circular mask
   g.globalCompositeOperation = "source-atop";
@@ -303,6 +314,27 @@ type LayerGeo = {
   lights: { x: number; y: number; ph: number }[];
 };
 
+/** Adds a cheap two-level bloom to a canvas of small bright rects (downscale, then upscale additively). */
+function bloomBake(c: HTMLCanvasElement, g: CanvasRenderingContext2D) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1;
+  const tmp = canvasOf(c.width / 4, c.height / 4);
+  const tg = ctx2(tmp);
+  tg.imageSmoothingEnabled = true;
+  tg.drawImage(c, 0, 0, tmp.width, tmp.height);
+  const tmp2 = canvasOf(c.width / 9, c.height / 9);
+  ctx2(tmp2).drawImage(c, 0, 0, tmp2.width, tmp2.height);
+  g.imageSmoothingEnabled = true;
+  g.imageSmoothingQuality = "high";
+  g.globalCompositeOperation = "lighter";
+  g.globalAlpha = 0.55;
+  g.drawImage(tmp, 0, 0, c.width, c.height);
+  g.globalAlpha = 0.5;
+  g.drawImage(tmp2, 0, 0, c.width, c.height);
+  g.globalCompositeOperation = "source-over";
+  g.globalAlpha = 1;
+}
+
 function buildLayer(l: number, W: number, H: number, s: number, bs: number, seed: number): LayerGeo {
   const cfg = LAYERS[l];
   const r = rng(seed + l * 101);
@@ -385,26 +417,7 @@ function buildLayer(l: number, W: number, H: number, s: number, bs: number, seed
       }
     }
   }
-  win.forEach((c, i) => {
-    const g = wg[i];
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalAlpha = 1;
-    const tmp = canvasOf(c.width / 4, c.height / 4);
-    const tg = ctx2(tmp);
-    tg.imageSmoothingEnabled = true;
-    tg.drawImage(c, 0, 0, tmp.width, tmp.height);
-    const tmp2 = canvasOf(c.width / 9, c.height / 9);
-    ctx2(tmp2).drawImage(c, 0, 0, tmp2.width, tmp2.height);
-    g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = "high";
-    g.globalCompositeOperation = "lighter";
-    g.globalAlpha = 0.55;
-    g.drawImage(tmp, 0, 0, c.width, c.height);
-    g.globalAlpha = 0.5;
-    g.drawImage(tmp2, 0, 0, c.width, c.height);
-    g.globalCompositeOperation = "source-over";
-    g.globalAlpha = 1;
-  });
+  win.forEach((c, i) => bloomBake(c, wg[i]));
 
   const geo: LayerGeo = { bw, bh, bs, blds, body: [], win, flick, lights };
   return geo;
@@ -468,6 +481,97 @@ function paintBody(geo: LayerGeo, l: number, si: number, s: number) {
   return c;
 }
 
+/* ------------------------- real photo skyline plate ------------------------- */
+// Source: Chris DeSort, Unsplash License. The sky is cut out offline (scripts/prepare-photos.mjs); what is left is a
+// grayscale facade-detail map with an alpha silhouette. It is graded here per time of day, like the drawn layers.
+type Plate = { states: HTMLCanvasElement[]; win: HTMLCanvasElement[]; all?: HTMLCanvasElement; pw: number; ph: number; bs: number };
+const PLATE_ASPECT = 2400 / 658;
+
+function plateSize(W: number, H: number) {
+  const ph0 = clamp(W * 1.08 / PLATE_ASPECT, H * 0.3, H * 0.52);
+  return { pw: ph0 * PLATE_ASPECT, ph: ph0 };
+}
+
+function paintPlate(img: HTMLImageElement, W: number, H: number, s: number, bs: number, si: number) {
+  const { pw, ph } = plateSize(W, H);
+  const c = canvasOf(pw * bs, ph * bs);
+  const g = ctx2(c);
+  g.imageSmoothingQuality = "high";
+  const k = sample(STATE_P[si]);
+  const hazeT: RGB = [k.bot[0] * 0.8, k.bot[1] * 0.8, k.bot[2] * 0.85];
+  const col = mix(BASE_COL[si], hazeT, 0.14 * (si === 2 ? 0.7 : 1));
+  const rim = RIM_COL[si];
+  const sil = (color: string) => {
+    const t = canvasOf(c.width, c.height);
+    const tg = ctx2(t);
+    tg.drawImage(img, 0, 0, t.width, t.height);
+    tg.globalCompositeOperation = "source-in";
+    tg.fillStyle = color;
+    tg.fillRect(0, 0, t.width, t.height);
+    return t;
+  };
+  // rim light on the upper-left edges
+  g.globalAlpha = RIM_A[si] * 0.8;
+  g.drawImage(sil(rgba(rim)), -1.6 * s * bs, -1.8 * s * bs);
+  g.globalAlpha = 1;
+  // body: state colour modulated by the photographed facade detail
+  const body = canvasOf(c.width, c.height);
+  const bg = ctx2(body);
+  bg.fillStyle = rgba(mix(col, [1, 1, 1], 0.06), 1, 1.5);
+  bg.fillRect(0, 0, body.width, body.height);
+  bg.globalCompositeOperation = "multiply";
+  bg.globalAlpha = 0.9;
+  bg.drawImage(img, 0, 0, body.width, body.height);
+  bg.globalAlpha = 1;
+  bg.globalCompositeOperation = "destination-in";
+  bg.drawImage(img, 0, 0, body.width, body.height);
+  g.drawImage(body, 0, 0);
+  // slight haze toward the base
+  g.globalCompositeOperation = "source-atop";
+  const hz = g.createLinearGradient(0, 0, 0, c.height);
+  hz.addColorStop(0, rgba(k.bot, 0));
+  hz.addColorStop(1, rgba(k.bot, 0.16));
+  g.fillStyle = hz;
+  g.fillRect(0, 0, c.width, c.height);
+  g.globalCompositeOperation = "source-over";
+  return c;
+}
+
+function paintPlateWindows(img: HTMLImageElement, W: number, H: number, s: number, bs: number) {
+  const { pw, ph } = plateSize(W, H);
+  const ws = Math.min(bs, 1);
+  const win = [0, 1, 2].map(() => canvasOf(pw * ws, ph * ws));
+  const wg = win.map(ctx2);
+  wg.forEach((g) => g.scale(ws, ws));
+  const u = pw / 1600; // plate pixels -> css px
+  const cw = 7 * s * Math.max(u, 0.6), ch = 9.2 * s * Math.max(u, 0.6);
+  const r = rng(4242);
+  const warm = ["rgb(255,206,120)", "rgb(255,184,92)", "rgb(255,222,150)"];
+  const cool = ["rgb(176,216,255)", "rgb(206,230,255)"];
+  for (let y = ph * 0.12; y < ph - 6; y += ch) {
+    const floor = r();
+    for (let x = 0; x < pw; x += cw) {
+      if (r() > 0.4) continue;
+      const th = 0.55 * r() + 0.45 * floor;
+      const g = wg[th < 0.34 ? 0 : th < 0.67 ? 1 : 2];
+      g.globalAlpha = 0.5 + 0.35 * r();
+      g.fillStyle = r() < 0.2 ? cool[(r() * 2) | 0] : warm[(r() * 3) | 0];
+      g.fillRect(x, y, cw * 0.5, ch * 0.5);
+    }
+  }
+  // keep windows only on the building silhouette
+  win.forEach((c, i) => {
+    const g = wg[i];
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = "destination-in";
+    g.drawImage(img, 0, 0, c.width, c.height);
+    g.globalCompositeOperation = "source-over";
+    bloomBake(c, g);
+  });
+  return win;
+}
+
 /* --------------------------------- scene --------------------------------- */
 
 type Sprites = {
@@ -518,12 +622,16 @@ export default function Scene() {
       },
       () => { sp.moon = moonSprite(176); },
       ...[0, 1, 2].map((shape) => () => { sp.clouds[shape] = CLOUD_PAL.map((p) => cloudSprite(31 + shape * 7, p)); }),
-      () => { spReady = true; kick(); },
+      () => { spReady = true; kick(); photoTimer = window.setTimeout(loadPhotos, 3200); },
     ]);
     clearTimeout(pumping);
     pumping = window.setTimeout(pump, 900); // start after load so it never competes with first paint
 
     let W = 0, H = 0, dpr = 1, s = 1;
+    let plate: Plate | null = null;
+    let plateImg: HTMLImageElement | null = null;
+    let plateBs = 1;
+    let photoTimer = 0;
     let layers: LayerGeo[] = [];
     let cl: Cloud[] = [], birds: Bird[] = [], motes: Mote[] = [];
     let stars: { x: number; y: number; r: number; th: number; ph: number; sp: number }[] = [];
@@ -535,6 +643,32 @@ export default function Scene() {
     let nextShoot = 4;
     let slow = 0, quality = 1, frames = 0;
 
+    const loadImg = (src: string) =>
+      new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+    const buildPlate = () => {
+      if (!plateImg || !W) return;
+      const img = plateImg, mine = gen, bs = plateBs;
+      const states: HTMLCanvasElement[] = [];
+      let win: HTMLCanvasElement[] = [];
+      enqueue([
+        ...STATE_P.map((_, si) => () => { if (mine === gen) states[si] = paintPlate(img, W, H, s, bs, si); }),
+        () => { if (mine === gen) win = paintPlateWindows(img, W, H, s, bs); },
+        () => {
+          if (mine !== gen) return;
+          const { pw, ph } = plateSize(W, H);
+          plate = { states, win, pw, ph, bs };
+          kick();
+        },
+      ]);
+    };
+    const loadPhotos = () => {
+      // Real photos (licences in README). If either fails to load, the drawn city / moon stay in place.
+      const avif = document.createElement("canvas").toDataURL("image/avif").startsWith("data:image/avif");
+      const wide = Math.min(window.innerWidth, 1600) > 1000 ? 1600 : 900;
+      loadImg(`/photos/skyline-${wide}.${avif ? "avif" : "webp"}`).then((i) => { plateImg = i; buildPlate(); }).catch(() => {});
+      loadImg("/photos/moon-256.webp").then((i) => { sp.moon = moonSprite(176, i); kick(); }).catch(() => {});
+    };
+
     const build = () => {
       W = window.innerWidth; H = window.innerHeight;
       s = clamp(H / 900, 0.75, 1.4);
@@ -542,6 +676,7 @@ export default function Scene() {
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       const bs = Math.min(dpr, 2200 / W);
       layers = [];
+      plate = null;
       const mine = ++gen;
       const geos: LayerGeo[] = [];
       const jobs: (() => void)[] = [];
@@ -551,6 +686,8 @@ export default function Scene() {
       });
       jobs.push(() => { if (mine === gen) { layers = geos; kick(); } });
       enqueue(jobs);
+      plateBs = bs;
+      buildPlate();
       const r = rng(77);
       const mobile = small.matches;
       cl = Array.from({ length: mobile ? 4 : 8 }, (_, i) => ({
@@ -695,6 +832,7 @@ export default function Scene() {
         else { a0 = 1; a1 = 2; tt = (p - STATE_P[1]) / (STATE_P[2] - STATE_P[1]); }
       }
       for (let l = 0; l < layers.length; l++) {
+        if (plate && l === 1) continue; // the photographed plate replaces the second drawn layer
         const geo = layers[l];
         const amp = LAYERS[l].amp * s;
         const lx = -amp - 30 - par.x * amp * 2;
@@ -755,6 +893,29 @@ export default function Scene() {
           hz.addColorStop(0, rgba(k.bot, 0));
           hz.addColorStop(1, rgba(k.bot, (0.34 - l * 0.09) * (1 - 0.5 * nightW)));
           g.fillStyle = hz; g.fillRect(0, H * 0.5, W, H * 0.5);
+        }
+        if (plate && l === 0) {
+          const pa = 18 * s;
+          const px = (plate.pw > W ? -(plate.pw - W) * 0.32 : (W - plate.pw) / 2) - par.x * pa * 2;
+          const py = H + 8 - plate.ph - par.y * pa * 0.35;
+          g.globalAlpha = 1;
+          g.drawImage(plate.states[a0], px, py, plate.pw, plate.ph);
+          if (a1 !== a0 && tt > 0.001) { g.globalAlpha = tt; g.drawImage(plate.states[a1], px, py, plate.pw, plate.ph); }
+          if (k.win > 0.02) {
+            g.globalCompositeOperation = "lighter";
+            for (let bk = 0; bk < 3; bk++) {
+              const a = clamp((k.win - 0.04 - bk * 0.3) / 0.28);
+              if (a <= 0) continue;
+              g.globalAlpha = a;
+              g.drawImage(plate.win[bk], px, py, plate.pw, plate.ph);
+            }
+            g.globalCompositeOperation = "source-over";
+          }
+          g.globalAlpha = 1;
+          const hz2 = g.createLinearGradient(0, py, 0, H);
+          hz2.addColorStop(0, rgba(k.bot, 0));
+          hz2.addColorStop(1, rgba(k.bot, 0.1 * (1 - 0.5 * nightW)));
+          g.fillStyle = hz2; g.fillRect(0, py, W, H - py);
         }
       }
       // warm street glow at the base
@@ -911,7 +1072,7 @@ export default function Scene() {
     document.addEventListener("visibilitychange", onVis);
     mq.addEventListener("change", onMq);
     return () => {
-      cancelAnimationFrame(raf); cancelAnimationFrame(pending); clearTimeout(rt); clearTimeout(pumping); gen++;
+      cancelAnimationFrame(raf); cancelAnimationFrame(pending); clearTimeout(rt); clearTimeout(pumping); clearTimeout(photoTimer); gen++;
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", kick);
       window.removeEventListener("pointermove", kick);

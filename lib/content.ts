@@ -7,6 +7,8 @@ export const PROFILE = {
   email: "bhutanirohan13@gmail.com",
   github: "https://github.com/ROHAN-BHUTANI",
   linkedin: "https://www.linkedin.com/in/rohan-bhutani-149030319",
+  // Public path of a general resume PDF (for example "/Rohan_Bhutani_Resume.pdf" once one is added to /public). null hides the button.
+  resume: null as string | null,
   summary:
     "Computer Science undergraduate (2027 graduate) and current backend SDE intern at Interview Kickstart. I ship tested, observable back-end and data systems in Go and Python: a Raft-replicated key-value store with fault-injection tests, a policy-gated AI-agent backend, and a multilingual clinical-triage pipeline.",
 };

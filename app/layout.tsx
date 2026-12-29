@@ -14,6 +14,11 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jb", display
 export const metadata: Metadata = {
   title: "Rohan Bhutani | Software Engineer",
   description: "Rohan Bhutani, software engineer focused on backend systems, data and applied ML. Go, Python, Raft, FastAPI.",
+  openGraph: {
+    title: "Rohan Bhutani | Software Engineer",
+    description: "Backend systems, data and applied ML. Go, Python, Raft, FastAPI. B.Tech CSE, class of 2027.",
+    type: "website",
+  },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
