@@ -1,46 +1,49 @@
-import Avatar from "./Avatar";
-import Reveal from "./Reveal";
-import VoiceIntro from "./VoiceIntro";
+"use client";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { PROFILE } from "@/lib/content";
 
+/** Movie title card. Pinned (sticky) while the first screen of scroll scales and fades it out. */
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
+  const op = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const words = ["ROHAN", "BHUTANI"];
   return (
-    <section id="top" aria-label="Introduction" className="relative z-10 flex min-h-[100svh] items-center overflow-hidden px-5 pb-16 pt-28 sm:px-8">
-      <div aria-hidden="true" className="orb" />
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-[1.4fr_1fr]">
-        <div>
-          <Reveal>
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line/20 bg-surface/70 px-3 py-1.5 text-xs font-medium text-muted">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent pulse-dot" />
-              Backend SDE intern at Interview Kickstart · B.Tech CSE &apos;27
-            </p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h1 className="font-display text-[clamp(2.8rem,9vw,6.5rem)] font-semibold leading-[0.95] tracking-tight">
-              Rohan <span className="silk-text">Bhutani</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}>
-            <p className="mt-5 font-display text-xl text-muted sm:text-2xl">
-              {PROFILE.role} <span aria-hidden="true">·</span> {PROFILE.focus}
-            </p>
-          </Reveal>
-          <Reveal delay={0.24}>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{PROFILE.summary}</p>
-          </Reveal>
-          <Reveal delay={0.32} className="mt-9 flex flex-wrap gap-3">
-            <a href="#projects" className="btn btn-primary">See my projects</a>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-ghost">GitHub</a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">LinkedIn</a>
-          </Reveal>
-          <Reveal delay={0.4}>
-            <VoiceIntro />
-          </Reveal>
-        </div>
-        <Reveal from="right" delay={0.2}>
-          <Avatar />
-        </Reveal>
-      </div>
+    <section id="top" ref={ref} tabIndex={-1} aria-label="Introduction" className="relative z-10 h-[170svh] outline-none">
+      <motion.div style={reduce ? undefined : { scale, opacity: op, y }} className="sticky top-0 flex h-[100svh] flex-col items-center justify-center px-5 text-center">
+        <p className="font-mono text-xs uppercase tracking-[0.5em] text-fg">A portfolio in five acts</p>
+        <h1 className="mt-6 font-display text-[clamp(2rem,9.5vw,9rem)] font-semibold uppercase leading-[0.95] tracking-[0.06em]" aria-label={PROFILE.name}>
+          {words.map((w, wi) => (
+            <span key={w} aria-hidden="true" className={`inline-block whitespace-nowrap ${wi === 0 ? "mr-[0.3em]" : ""}`}>
+              {w.split("").map((l, i) => (
+                <motion.span key={i} className="inline-block"
+                  initial={reduce ? false : { opacity: 0, y: 40, filter: "blur(10px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ delay: 0.25 + (wi * 6 + i) * 0.045, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
+                  {l}
+                </motion.span>
+              ))}
+            </span>
+          ))}
+        </h1>
+        <motion.p className="mt-7 text-sm uppercase tracking-[0.3em] text-fg sm:text-base"
+          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }}>
+          {PROFILE.role} <span aria-hidden="true">·</span> {PROFILE.focus}
+        </motion.p>
+        <motion.p className="mt-5 max-w-xl rounded-2xl bg-surface/60 px-5 py-3 text-sm leading-relaxed text-fg backdrop-blur-sm sm:text-base"
+          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 1 }}>
+          Currently backend SDE intern at Interview Kickstart. Class of 2027, B.Tech CSE.
+        </motion.p>
+        <motion.a href="#about" className="mt-12 font-mono text-xs uppercase tracking-[0.4em] text-fg"
+          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}>
+          Scroll <span aria-hidden="true" className="inline-block bob">↓</span>
+          <span className="sr-only"> to continue</span>
+        </motion.a>
+      </motion.div>
     </section>
   );
 }

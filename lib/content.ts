@@ -63,6 +63,8 @@ export const EXPERIENCE = [
 
 export const PROJECTS = [
   {
+    id: "raft",
+    poster: "3-node Raft",
     title: "Replicated TTL Key-Value Store",
     tag: "Go · Raft",
     featured: true,
@@ -80,6 +82,8 @@ export const PROJECTS = [
     ],
   },
   {
+    id: "recoup",
+    poster: "32 pytest tests",
     title: "Recoup: Payment-Recovery AI Agent",
     tag: "Razorpay AI Buildathon",
     stack: ["Python", "FastAPI", "SQLAlchemy", "pytest", "Next.js"],
@@ -90,6 +94,8 @@ export const PROJECTS = [
     links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/recoup" }],
   },
   {
+    id: "meditriage",
+    poster: "13+ datasets",
     title: "MediTriageAI Data Engine",
     tag: "Research, ongoing",
     stack: ["Python", "PyTorch", "XLM-RoBERTa", "FastAPI", "Docker"],
@@ -99,6 +105,8 @@ export const PROJECTS = [
     ],
   },
   {
+    id: "aidroute",
+    poster: "Risk-aware routing",
     title: "AIDRoute: Emergency Routing",
     tag: "Prototype",
     stack: ["Flask", "NetworkX", "Gemini", "Next.js", "React", "TypeScript", "Leaflet"],
@@ -110,6 +118,8 @@ export const PROJECTS = [
     links: [{ label: "Repository", href: "https://github.com/ROHAN-BHUTANI/AIDROUTE-emergency-routing" }],
   },
   {
+    id: "neural",
+    poster: "1st place",
     title: "Neural Nexus 2.0",
     tag: "1st place, team",
     stack: ["Brain MRI", "Decision support"],
@@ -150,5 +160,91 @@ export const BOOK = {
   blurb: "A poetry collection by Rohan Bhutani, co-written with Shruti Sharma, published on Amazon Kindle.",
 };
 
-export const VOICE_SCRIPT =
-  "Hi, I'm Rohan Bhutani, a computer science undergraduate graduating in 2027, and currently a backend software development intern at Interview Kickstart. I build back-end and data systems in Go and Python. My projects include a Raft-replicated key-value store with fault-injection tests, a payment-recovery AI agent where a deterministic policy engine approves every action, and a multilingual clinical-triage pipeline built on more than thirteen datasets. I was a JPMorganChase Code for Good finalist, and my team won first place at Neural Nexus 2.0. Thanks for stopping by. You can reach me by email, GitHub or LinkedIn.";
+export const VOICE_SCRIPT = [
+  "Hi. I'm Rohan Bhutani, a computer science undergraduate at Graphic Era, graduating in twenty twenty-seven.",
+  "I'm currently a backend software development intern at Interview Kickstart.",
+  "I build back-end and data systems in Go and Python, and I like to prove that they work.",
+  "I built a Raft-replicated key-value store, and wrote fault-injection tests to check that no acknowledged write is lost.",
+  "I built a payment-recovery AI agent where a deterministic policy engine approves every action, and I'm working on a multilingual clinical-triage pipeline across English, Hindi and Hinglish.",
+  "I was a JPMorganChase Code for Good finalist, my team won first place at Neural Nexus two point zero, and I co-wrote a poetry collection with my friend Shruti Sharma.",
+  "Scroll down, and watch the sun set.",
+];
+
+// Architecture flows (drawn from the resume bullets only).
+export const FLOWS: Record<string, { steps: { name: string; sub: string }[]; caption: string }> = {
+  raft: {
+    caption: "Three nodes replicate through hashicorp/raft; followers redirect clients to the leader.",
+    steps: [
+      { name: "Client", sub: "REST over net/http" },
+      { name: "Leader", sub: "leader redirect, linearizable reads" },
+      { name: "Raft log", sub: "hashicorp/raft + BoltDB, snapshots" },
+      { name: "2 followers", sub: "replicas converge" },
+    ],
+  },
+  recoup: {
+    caption: "The agent proposes; only the deterministic policy engine approves.",
+    steps: [
+      { name: "AI agent", sub: "proposes an action" },
+      { name: "Policy engine", sub: "alone approves" },
+      { name: "Typed tools", sub: "state machine blocks illegal transitions" },
+      { name: "Audit log", sub: "every action traceable" },
+    ],
+  },
+  meditriage: {
+    caption: "One schema over many datasets, one model with two heads, one safety layer in front of users.",
+    steps: [
+      { name: "13+ datasets", sub: "deduplicated, leakage-aware" },
+      { name: "Unified schema", sub: "routing + severity" },
+      { name: "XLM-RoBERTa", sub: "13-class routing, 5-tier severity" },
+      { name: "FastAPI", sub: "Docker, rule-based safety layer" },
+    ],
+  },
+  aidroute: {
+    caption: "Routing is scored in Python; Gemini only explains the decision.",
+    steps: [
+      { name: "Dashboard", sub: "Next.js + Leaflet" },
+      { name: "Flask API", sub: "optimize route, simulate disaster" },
+      { name: "NetworkX", sub: "distance, traffic, disaster risk" },
+      { name: "Gemini", sub: "explanations, deterministic fallback" },
+    ],
+  },
+};
+
+// Benchmark: only the ranges recorded in the resume. Laptop-local, fsync per commit, 16 clients.
+export const BENCH = [
+  { label: "1 node", lo: 2000, hi: 2400 },
+  { label: "3-node Raft quorum", lo: 840, hi: 1168 },
+];
+
+// Constellation: skills from the resume, and which project used them.
+export const GRAPH_GROUPS = ["Languages", "Back end", "AI / ML", "Delivery"] as const;
+export const GRAPH_SKILLS: { name: string; group: number; projects: string[] }[] = [
+  { name: "Go", group: 0, projects: ["raft"] },
+  { name: "Python", group: 0, projects: ["recoup", "meditriage", "aidroute", "codeforgood"] },
+  { name: "TypeScript", group: 0, projects: [] },
+  { name: "C++", group: 0, projects: [] },
+  { name: "SQL", group: 0, projects: [] },
+  { name: "REST APIs", group: 1, projects: ["raft", "recoup", "codeforgood", "aidroute"] },
+  { name: "FastAPI", group: 1, projects: ["recoup", "meditriage"] },
+  { name: "Flask", group: 1, projects: ["codeforgood", "aidroute"] },
+  { name: "MongoDB", group: 1, projects: ["codeforgood"] },
+  { name: "SQLAlchemy", group: 1, projects: ["recoup"] },
+  { name: "Concurrency", group: 1, projects: ["raft"] },
+  { name: "Raft replication", group: 1, projects: ["raft"] },
+  { name: "PyTorch", group: 2, projects: ["meditriage"] },
+  { name: "XLM-RoBERTa", group: 2, projects: ["meditriage"] },
+  { name: "Agent guardrails", group: 2, projects: ["recoup"] },
+  { name: "Leakage auditing", group: 2, projects: ["meditriage"] },
+  { name: "Fault injection", group: 3, projects: ["raft"] },
+  { name: "Race detector", group: 3, projects: ["raft"] },
+  { name: "pytest", group: 3, projects: ["recoup"] },
+  { name: "Docker", group: 3, projects: ["raft", "meditriage"] },
+  { name: "GitHub Actions", group: 3, projects: ["raft"] },
+];
+export const GRAPH_PROJECTS = [
+  { id: "raft", label: "Raft KV store" },
+  { id: "recoup", label: "Recoup" },
+  { id: "meditriage", label: "MediTriageAI" },
+  { id: "aidroute", label: "AIDRoute" },
+  { id: "codeforgood", label: "Code for Good" },
+];

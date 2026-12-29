@@ -1,61 +1,49 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState } from "react";
 import { VOICE_SCRIPT } from "@/lib/content";
 
-/** Opt-in spoken intro. Never autoplays; the transcript is always available as text. */
-export default function VoiceIntro() {
-  const supported = useSyncExternalStore(
-    () => () => {},
-    () => "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
-    () => false,
-  );
+const SRC = "/audio/intro.mp3";
+
+/** Opt-in voice intro: a pre-generated recording (see scripts/generate-intro-voice.mjs). Never autoplays. */
+export default function VoiceIntro({ hasAudio }: { hasAudio: boolean }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const [available, setAvailable] = useState<boolean>(hasAudio);
   const [playing, setPlaying] = useState(false);
-  const utter = useRef<SpeechSynthesisUtterance | null>(null);
+  const [idx, setIdx] = useState(-1);
 
-  useEffect(() => {
-    const stop = () => window.speechSynthesis?.cancel();
-    window.addEventListener("pagehide", stop);
-    return () => {
-      window.removeEventListener("pagehide", stop);
-      stop();
-    };
-  }, []);
-
+  const lens = VOICE_SCRIPT.map((s) => s.length);
+  const total = lens.reduce((a, b) => a + b, 0);
+  const onTime = () => {
+    const a = audio.current;
+    if (!a || !a.duration) return;
+    let target = (a.currentTime / a.duration) * total, i = 0;
+    while (i < lens.length - 1 && target > lens[i]) { target -= lens[i]; i++; }
+    setIdx(i);
+  };
   const toggle = () => {
-    const synth = window.speechSynthesis;
-    if (playing) {
-      synth.cancel();
-      setPlaying(false);
-      return;
-    }
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(VOICE_SCRIPT);
-    const voices = synth.getVoices();
-    u.voice = voices.find((v) => v.lang === "en-IN") ?? voices.find((v) => v.lang.startsWith("en")) ?? null;
-    u.lang = u.voice?.lang ?? "en-US";
-    u.rate = 0.98;
-    u.onend = u.onerror = () => setPlaying(false);
-    utter.current = u;
-    synth.speak(u);
-    setPlaying(true);
+    const a = audio.current!;
+    if (playing) a.pause();
+    else a.play().catch(() => setAvailable(false));
   };
 
   return (
-    <div className="mt-6 max-w-xl">
-      <div className="flex flex-wrap items-center gap-3">
-        {supported && (
-          <button type="button" onClick={toggle} aria-pressed={playing} className="btn btn-ghost !py-2 text-sm">
-            <span aria-hidden="true">{playing ? "■" : "▶"}</span>
-            {playing ? "Stop the intro" : "Hear a short intro"}
+    <div className="card mt-6 p-5">
+      <div className="flex flex-wrap items-center gap-4">
+        {available && (
+          <button type="button" onClick={toggle} aria-pressed={playing} className="btn btn-primary !py-2.5 text-sm">
+            <span aria-hidden="true">{playing ? "❚❚" : "▶"}</span> {playing ? "Pause the intro" : "Play the voice intro"}
           </button>
         )}
-        <details className="text-sm text-muted">
-          <summary className="cursor-pointer rounded px-1 py-1 hover:text-fg">Read the intro</summary>
-          <p className="mt-2 leading-relaxed">{VOICE_SCRIPT}</p>
-        </details>
+        <p className="text-sm text-muted">{!available ? "Voice recording is not published yet. Read the intro below." : "About 45 seconds. Starts only when you press play."}</p>
       </div>
-      <p className="sr-only" role="status" aria-live="polite">
-        {playing ? "Intro playing" : ""}
+      {available && (
+        <audio ref={audio} src={SRC} preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onEnded={() => { setPlaying(false); setIdx(-1); }} onTimeUpdate={onTime} />
+      )}
+      <p className="mt-4 leading-relaxed" aria-label="Intro transcript">
+        {VOICE_SCRIPT.map((s, i) => (
+          <span key={i} className={`transition-colors ${idx === i ? "rounded bg-accent/25" : ""}`}>{s} </span>
+        ))}
       </p>
     </div>
   );
