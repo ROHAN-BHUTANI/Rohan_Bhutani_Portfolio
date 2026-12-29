@@ -1,58 +1,16 @@
-# Rohan Bhutani — Portfolio
+# Rohan Bhutani | Portfolio
 
-Next.js 14 + TypeScript + Tailwind CSS + React Three Fiber + Framer Motion.
+Next.js 14, TypeScript, Tailwind CSS 3, Framer Motion.
 
-## What's new in this version
-
-- **3D modular avatar** (`components/ModularAvatar.tsx`): an abstract,
-  faceted geometric form built from Three.js primitives (icosahedron core +
-  orbiting modular blocks), not a literal photo/likeness — animated
-  continuously with `@react-three/fiber`.
-- **Voice intro** (`components/IntroVoice.tsx`): a "▶ Hear the intro" button
-  that speaks your summary aloud using the browser's built-in
-  `speechSynthesis` API. No external TTS service, no API key needed.
-- **Apple-style scroll motion**: sections fade/slide into view on scroll via
-  Framer Motion (`components/Section.tsx`), on a dark "ink" palette matching
-  your existing site.
-- All written content (experience, projects, skills, certifications,
-  writing) is pulled only from verified facts — nothing invented.
-
-## Run it locally
+- **Day / dawn / night themes**: crossfaded skies, sun and moon, chosen by time of day on first visit and saved after a manual choice.
+- **Silk background**: canvas ribbons that react to scroll and pointer (`components/SilkBackground.tsx`).
+- **Night torch**: the cursor lights the backdrop; text sits above the dimming layer so contrast holds. On touch or when idle the light drifts.
+- **Illustrated guide** (`components/Avatar.tsx`): original SVG character whose eyes follow the pointer.
+- Section slide-ins, scroll progress bar, count-up stats. `prefers-reduced-motion` turns off animation, drift and reveals.
+- All content is in `lib/content.ts` and comes from the master resume.
 
 ```bash
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build
 ```
-
-Then open http://localhost:3000.
-
-## Push to your existing GitHub repo
-
-From inside this folder:
-
-```bash
-git init
-git remote add origin https://github.com/ROHAN-BHUTANI/Rohan_Bhutani_Portfolio.git
-git add -A
-git commit -m "Redesign: 3D modular avatar, voice intro, Apple-style motion"
-git branch -M main
-git push -f origin main
-```
-
-(`-f` overwrites the old version in the repo — drop it if you'd rather merge
-manually or push to a new branch first.)
-
-## Deploy
-
-If the repo is already connected to Vercel, pushing to `main` will
-redeploy it automatically. Otherwise: import the repo at vercel.com/new.
-
-## Notes / things to double check
-
-- The voice intro is text you can freely edit in `IntroVoice.tsx` — it's
-  read as plain text via the browser's speech engine, so no audio file
-  needs to be generated or hosted.
-- Contact section intentionally omits your phone number for a public page;
-  add it back in `app/page.tsx` if you want it visible.
-- Colors/palette live in `tailwind.config.ts` under the `ink` and `accent`
-  keys if you want to adjust the look.

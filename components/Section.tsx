@@ -1,37 +1,26 @@
-"use client";
-
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import Reveal from "./Reveal";
 
 export default function Section({
   id,
-  eyebrow,
+  index,
   title,
   children,
 }: {
   id: string;
-  eyebrow?: string;
+  index: string;
   title: string;
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mx-auto max-w-4xl px-6 py-24 sm:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-      >
-        {eyebrow && (
-          <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-accent-soft">
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="mb-10 text-3xl font-semibold tracking-tight sm:text-4xl">
+    <section id={id} aria-labelledby={`${id}-h`} className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 py-20 sm:px-8 md:py-28">
+      <Reveal from="left" className="mb-10 flex items-baseline gap-4 md:mb-14">
+        <span className="font-mono text-sm text-accent">{index}</span>
+        <h2 id={`${id}-h`} className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           {title}
         </h2>
-        {children}
-      </motion.div>
+        <span aria-hidden="true" className="hidden h-px flex-1 bg-line/20 sm:block" />
+      </Reveal>
+      {children}
     </section>
   );
 }

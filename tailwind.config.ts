@@ -1,32 +1,15 @@
 import type { Config } from "tailwindcss";
 
+const c = (v: string) => `rgb(var(--${v}) / <alpha-value>)`;
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      colors: {
-        ink: {
-          950: "#05050a",
-          900: "#0a0a12",
-          800: "#12121c",
-          700: "#1b1b28",
-        },
-        accent: {
-          DEFAULT: "#7c9cff",
-          soft: "#a6b8ff",
-        },
-      },
+      colors: { bg: c("bg"), surface: c("surface"), fg: c("fg"), muted: c("muted"), accent: c("accent"), accent2: c("accent2"), line: c("line") },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-      },
-      animation: {
-        "fade-up": "fadeUp 0.9s ease forwards",
-      },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
     },
   },
