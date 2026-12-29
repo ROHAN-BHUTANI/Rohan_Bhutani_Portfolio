@@ -46,7 +46,7 @@ export default function Projects() {
             <button type="button" aria-pressed={sel === x.id} onClick={() => setSel(x.id)}
               className={`poster group relative flex h-72 w-60 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 sm:w-64 ${sel === x.id ? "border-accent shadow-[0_0_40px_-8px_rgb(var(--accent)/.7)]" : "border-line/20 hover:-translate-y-1 hover:border-accent/60"}`}>
               <span aria-hidden="true" className="poster-art" style={{ ["--h" as string]: i * 62 }} />
-              <span className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-white/80">{x.tag}</span>
+              <span className="relative font-mono text-[11px] uppercase tracking-[0.25em] text-white">{x.tag}</span>
               <span className="relative">
                 <span className="block font-display text-4xl font-bold leading-none text-white">{x.poster}</span>
                 <span className="mt-3 block font-display text-lg font-semibold leading-tight text-white">{x.title}</span>

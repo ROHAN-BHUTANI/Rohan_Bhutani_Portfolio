@@ -17,10 +17,7 @@ precision mediump float;
 #endif
 uniform vec2 uRes; uniform float uTime; uniform vec2 uMouse; uniform float uMouseV;
 uniform float uCurtain; uniform float uLayers;
-uniform vec3 uTop, uBot, uGlow, uA, uB, uLight; uniform vec3 uSun;
-uniform float uStars, uWin, uMoon;
-
-float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+uniform vec3 uTop, uBot, uGlow, uA, uB, uLight;
 
 float height(vec2 p, float t, float s){
   vec2 q = p + 0.35*vec2(sin(p.y*1.7+t*0.31+s), cos(p.x*1.3-t*0.27+s*1.7));
@@ -56,28 +53,6 @@ void main(){
   vec2 uv = gl_FragCoord.xy/uRes; vec2 asp = vec2(uRes.x/uRes.y, 1.0);
   float t = uTime;
   vec3 col = mix(uBot, uTop, smoothstep(0.0, 1.0, uv.y));
-
-  // sun, moon, stars
-  float sd = length((uv-uSun.xy)*asp);
-  col += uGlow*exp(-sd*6.0)*0.4*uSun.z;
-  col = mix(col, mix(uGlow, vec3(1.0,0.82,0.4), 0.6), smoothstep(0.055,0.048,sd)*uSun.z);
-  float md = length((uv-vec2(0.84,0.8))*asp);
-  col = mix(col, vec3(0.93,0.94,1.0), smoothstep(0.035,0.03,md)*uMoon);
-  col += vec3(0.5,0.55,0.9)*exp(-md*9.0)*0.35*uMoon;
-  vec2 g = uv*asp*vec2(70.0); vec2 id = floor(g); vec2 f = fract(g)-0.5;
-  float sh = hash(id);
-  float star = step(0.985, sh)*smoothstep(0.22,0.0,length(f))*(0.6+0.4*sin(uTime*2.0+sh*60.0));
-  col += vec3(star)*uStars*smoothstep(0.15,0.6,uv.y);
-
-  // city skyline with lit windows
-  float cx = uv.x*asp.x*13.0; float cid = floor(cx);
-  float bh = 0.03 + 0.08*hash(vec2(cid,3.0)) + 0.04*hash(vec2(cid*0.5,9.0));
-  if (uv.y < bh) {
-    vec3 body = mix(uBot*0.9, vec3(0.02,0.03,0.07), 0.2 + 0.62*uWin);
-    vec2 w = vec2(uv.x*asp.x*52.0, uv.y*46.0);
-    float lit = step(0.62, hash(floor(w)+cid)) * step(0.28, fract(w.x)) * step(fract(w.x), 0.72) * step(0.3, fract(w.y)) * step(fract(w.y), 0.7);
-    col = body + vec3(1.0,0.78,0.45)*lit*uWin*0.9;
-  }
 
   // layered cloth over the scene
   vec4 c1 = cloth(uv, asp, t*0.9, 1.0, 1.0, uA*0.9, uB, uGlow, 0.9, 0.09);
@@ -167,8 +142,7 @@ export default function Stage() {
     const U = (n: string) => ctx.getUniformLocation(prog, n);
     const u = {
       res: U("uRes"), time: U("uTime"), mouse: U("uMouse"), mv: U("uMouseV"), curtain: U("uCurtain"), layers: U("uLayers"),
-      top: U("uTop"), bot: U("uBot"), glow: U("uGlow"), a: U("uA"), b: U("uB"), light: U("uLight"), sun: U("uSun"),
-      stars: U("uStars"), win: U("uWin"), moon: U("uMoon"),
+      top: U("uTop"), bot: U("uBot"), glow: U("uGlow"), a: U("uA"), b: U("uB"), light: U("uLight"),
     };
 
     let raf = 0, running = false, reduced = mq.matches;
@@ -206,8 +180,6 @@ export default function Stage() {
       ctx.uniform1f(u.layers, small.matches ? 2 : 3);
       ctx.uniform3fv(u.top, k.top); ctx.uniform3fv(u.bot, k.bot); ctx.uniform3fv(u.glow, k.glow);
       ctx.uniform3fv(u.a, k.a); ctx.uniform3fv(u.b, k.b); ctx.uniform3fv(u.light, k.light);
-      ctx.uniform3f(u.sun, k.sunX, k.sunY, k.sunVis);
-      ctx.uniform1f(u.stars, k.stars); ctx.uniform1f(u.win, k.win); ctx.uniform1f(u.moon, k.moon);
       ctx.drawArrays(ctx.TRIANGLES, 0, 3);
     };
 

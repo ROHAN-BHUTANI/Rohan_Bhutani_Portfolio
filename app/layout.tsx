@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Stage from "@/components/Stage";
+import Scene from "@/components/Scene";
+import Film from "@/components/Film";
 import Curtain from "@/components/Curtain";
 import Nav from "@/components/Nav";
 
@@ -22,6 +24,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><style>{`.curtain{display:none!important}`}</style></noscript>
         <a href="#about" className="skip-link sr-only z-[120] rounded-full bg-accent px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
         <Stage />
+        <Scene />
+        <Film />
         <Nav />
         <main>{children}</main>
         <Curtain />

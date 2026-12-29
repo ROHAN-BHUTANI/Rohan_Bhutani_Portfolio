@@ -26,3 +26,9 @@ The audio is a pre-generated file, never autoplayed, with captions beside it.
 2. Create `.env.local` (gitignored) containing `ELEVENLABS_API_KEY=your_key`. Optional: `ELEVENLABS_VOICE_ID=...`.
 3. `node scripts/generate-intro-voice.mjs` writes `public/audio/intro.mp3` from `VOICE_SCRIPT` in `lib/content.ts`.
 4. Listen to it, then commit `public/audio/intro.mp3`. The player appears automatically on the next build.
+
+## The living backdrop (v4)
+
+`components/Scene.tsx` draws a procedural 2D canvas over the WebGL silk: sun (core, bloom, rotating god rays, cursor-reactive lens flare), moon, stars, clouds, a four-layer parallax city with progressively lit windows and blinking aviation lights, birds, dust / embers / fireflies and shooting stars. `components/Film.tsx` adds film grain and a vignette.
+
+**Asset sources:** there are no images and no third-party assets. The moon texture is generated at runtime (`moonSprite`): value-noise highlands, approximate near-side maria positions, 90 procedural craters and two ray craters, limb darkening and a soft terminator. Buildings, clouds, rays and flare sprites are also generated from a seeded RNG. Scene work is split into small timed jobs after load, pauses when the tab is hidden, sheds particles on slow frames, uses fewer particles on small screens, and draws a single static frame with `prefers-reduced-motion`.

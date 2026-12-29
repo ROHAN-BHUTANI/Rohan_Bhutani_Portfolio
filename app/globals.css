@@ -78,3 +78,9 @@ body { overflow-x: clip; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .fade-in { opacity: 1; }
 }
+
+/* Film look: grain + vignette sit above the sky/scene and below all content. */
+.film-grain { position: fixed; inset: -64px; z-index: 2; pointer-events: none; background-size: 128px 128px; mix-blend-mode: overlay; opacity: .07; animation: grain 0.9s steps(1) infinite; }
+.film-vignette { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgb(0 0 0 / var(--vig, .16)) 125%); }
+:root[data-tone="dark"] { --vig: .42; }
+@keyframes grain { 0% { transform: translate(0,0); } 20% { transform: translate(-32px,18px); } 40% { transform: translate(24px,-40px); } 60% { transform: translate(-48px,-12px); } 80% { transform: translate(36px,44px); } }
