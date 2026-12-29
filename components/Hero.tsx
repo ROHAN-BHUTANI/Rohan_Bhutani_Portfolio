@@ -2,11 +2,14 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { PROFILE } from "@/lib/content";
+import { useCurtainOpen } from "@/lib/useCurtainOpen";
+import Figure from "./Figure";
 
 /** Movie title card. Pinned (sticky) while the first screen of scroll scales and fades it out. */
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const open = useCurtainOpen();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
   const op = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
@@ -14,15 +17,17 @@ export default function Hero() {
   const words = ["ROHAN", "BHUTANI"];
   return (
     <section id="top" ref={ref} tabIndex={-1} aria-label="Introduction" className="relative z-10 h-[170svh] outline-none">
-      <motion.div style={reduce ? undefined : { scale, opacity: op, y }} className="sticky top-0 flex h-[100svh] flex-col items-center justify-center px-5 text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.5em] text-fg">A portfolio in five acts</p>
-        <h1 className="mt-6 font-display text-[clamp(2rem,9.5vw,9rem)] font-semibold uppercase leading-[0.95] tracking-[0.06em]" aria-label={PROFILE.name}>
+      <motion.div style={reduce ? undefined : { scale, opacity: op, y }} className="sticky top-0 flex h-[100svh] items-start px-5 pt-24 md:items-center md:pt-0">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-2 md:grid-cols-[1.25fr_1fr] md:gap-6">
+          <div className="text-center md:text-left">
+<p className="font-mono text-xs uppercase tracking-[0.5em] text-fg">A portfolio in five acts</p>
+        <h1 className="mt-6 font-display text-[clamp(2.4rem,11vw,9rem)] md:text-[clamp(3rem,7.6vw,8rem)] font-semibold uppercase leading-[0.95] tracking-[0.06em]" aria-label={PROFILE.name}>
           {words.map((w, wi) => (
             <span key={w} aria-hidden="true" className={`inline-block whitespace-nowrap ${wi === 0 ? "mr-[0.3em]" : ""}`}>
               {w.split("").map((l, i) => (
                 <motion.span key={i} className="inline-block"
                   initial={reduce ? false : { opacity: 0, y: 40, filter: "blur(10px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  animate={open || reduce ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
                   transition={{ delay: 0.25 + (wi * 6 + i) * 0.045, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
                   {l}
                 </motion.span>
@@ -31,18 +36,21 @@ export default function Hero() {
           ))}
         </h1>
         <motion.p className="mt-7 text-sm uppercase tracking-[0.3em] text-fg sm:text-base"
-          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.2, duration: 1 }}>
+          initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 1.2, duration: 1 }}>
           {PROFILE.role} <span aria-hidden="true">·</span> {PROFILE.focus}
         </motion.p>
         <motion.p className="mt-5 max-w-xl rounded-2xl bg-surface/60 px-5 py-3 text-sm leading-relaxed text-fg backdrop-blur-sm sm:text-base"
-          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5, duration: 1 }}>
+          initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 1.5, duration: 1 }}>
           Currently backend SDE intern at Interview Kickstart. Class of 2027, B.Tech CSE.
         </motion.p>
         <motion.a href="#about" className="mt-12 font-mono text-xs uppercase tracking-[0.4em] text-fg"
-          initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2, duration: 1 }}>
+          initial={reduce ? false : { opacity: 0 }} animate={open || reduce ? { opacity: 1 } : undefined} transition={{ delay: 2, duration: 1 }}>
           Scroll <span aria-hidden="true" className="inline-block bob">↓</span>
           <span className="sr-only"> to continue</span>
         </motion.a>
+                </div>
+          <div className="h-[36svh] md:h-[74svh]"><Figure greet /></div>
+        </div>
       </motion.div>
     </section>
   );

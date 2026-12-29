@@ -32,7 +32,7 @@ export default function BenchChart() {
               <motion.rect x={x0} y={y} height="32" rx="6" fill={i ? "rgb(var(--accent))" : "rgb(var(--accent2))"}
                 initial={reduce ? false : { width: 0 }} whileInView={{ width: w }} viewport={{ once: true }}
                 transition={{ duration: 1.1, delay: 0.2 + i * 0.25, ease: [0.22, 1, 0.36, 1] }} width={w} />
-              <text x={x0 + w + 8} y={y + 20} fontSize="13" fontWeight="600" fill="rgb(var(--fg))">{fmt(b.lo)} to {fmt(b.hi)}</text>
+              <text x={b.hi > 2200 ? x0 - 8 : x0 + w + 8} y={y + 20} textAnchor={b.hi > 2200 ? "end" : "start"} fontSize="13" fontWeight="600" fill="rgb(var(--fg))">{fmt(b.lo)} to {fmt(b.hi)}</text>
             </g>
           );
         })}

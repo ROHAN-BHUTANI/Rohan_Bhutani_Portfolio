@@ -155,9 +155,15 @@ export const EDUCATION = {
 };
 
 export const BOOK = {
-  title: "Ink and Silence",
-  kind: "Poetry collection",
-  blurb: "A poetry collection by Rohan Bhutani, co-written with Shruti Sharma, published on Amazon Kindle.",
+  title: "Ink & Silence",
+  tagline: "Because Silence Speaks Too..",
+  kind: "Print poetry collection",
+  authors: "Rohan Bhutani and Shruti Sharma",
+  blurb:
+    "A collection of things left unsaid: a dialogic journey between two distinct voices about love, loss, platonic heartbreak and self-reclamation.",
+  meta: "English · Poetry · Print book · Rs 189 + shipping, ships within India",
+  href: "https://store.pothi.com/book/rohan-bhutani-ink-silence/",
+  amazon: "https://www.amazon.in/dp/B0GYXS5YQZ",
 };
 
 export const VOICE_SCRIPT = [

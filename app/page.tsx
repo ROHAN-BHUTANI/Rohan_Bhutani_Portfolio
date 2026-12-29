@@ -9,6 +9,7 @@ import CountUp from "@/components/CountUp";
 import Projects from "@/components/Projects";
 import SkillGraph from "@/components/SkillGraph";
 import LazyRaft from "@/components/LazyRaft";
+import Figure from "@/components/Figure";
 import VoiceIntro from "@/components/VoiceIntro";
 import { BOOK, CERTS, EDUCATION, EXPERIENCE, PROFILE, STATS } from "@/lib/content";
 
@@ -109,15 +110,25 @@ export default function Home() {
           <Spotlight className="max-w-2xl p-6 sm:p-8">
             <p className="font-mono text-xs text-accent">{BOOK.kind}</p>
             <h3 className="mt-1 font-display text-3xl font-semibold">{BOOK.title}</h3>
+            <p className="mt-1 text-muted">{BOOK.tagline}</p>
             <p className="mt-3 text-fg/90">{BOOK.blurb}</p>
-            <p className="mt-3 font-mono text-xs text-muted">Kindle link: coming soon</p>
+            <p className="mt-3 text-sm text-muted">By {BOOK.authors}. {BOOK.meta}.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a href={BOOK.href} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
+                View on Pothi <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <a href={BOOK.amazon} target="_blank" rel="noreferrer" className="btn btn-ghost !py-2 text-sm">
+                Also on Amazon <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
           </Spotlight>
         </Reveal>
       </Section>
 
       <Section id="contact" title="Contact">
+        <div className="grid items-end gap-8 md:grid-cols-[1.5fr_1fr]">
         <Reveal>
-          <div className="card max-w-3xl p-6 sm:p-8">
+          <div className="card p-6 sm:p-8">
             <p className="font-display text-2xl leading-snug sm:text-3xl">Open to backend and software engineering roles. Email is the fastest way to reach me.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={`mailto:${PROFILE.email}`} className="btn btn-primary">{PROFILE.email}</a>
@@ -127,6 +138,8 @@ export default function Home() {
             <p className="mt-3 text-sm text-muted">{PROFILE.location}</p>
           </div>
         </Reveal>
+        <div className="h-[46svh] md:h-[62svh]"><Figure /></div>
+        </div>
         <footer className="mt-16 max-w-3xl rounded-xl bg-surface/70 p-4 text-xs leading-relaxed text-muted backdrop-blur-sm">
           <p className="font-mono uppercase tracking-[0.3em] text-fg">End credits</p>
           <p className="mt-2">

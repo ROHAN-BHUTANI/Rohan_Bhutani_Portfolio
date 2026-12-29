@@ -40,6 +40,10 @@ vec4 cloth(vec2 uv, vec2 asp, float t, float seed, float scale, vec3 ca, vec3 cb
   float h = height(p,t,seed);
   float hx = height(p+vec2(e,0.),t,seed), hy = height(p+vec2(0.,e),t,seed);
   vec3 n = normalize(vec3((h-hx)/e*bump, (h-hy)/e*bump, 1.0));
+  // colour drifts with the cursor so the cloth never looks static
+  vec3 sh = vec3(uMouse.x, uMouse.y, 1.0-uMouse.x);
+  cb = mix(cb, cb*(0.65+0.7*sh), 0.4);
+  ca = mix(ca, ca*(0.8+0.5*sh.zxy), 0.3);
   vec3 L = normalize(uLight);
   float diff = clamp(dot(n,L)*0.5+0.5, 0.0, 1.0);
   float spec = pow(max(dot(n, normalize(L+vec3(0.,0.,1.))), 0.0), 60.0);
@@ -123,6 +127,8 @@ export default function Stage() {
       root.style.setProperty("--sky-top", css(k.top));
       root.style.setProperty("--sky-bot", css(k.bot));
       root.dataset.tone = ps > TONE_FLIP ? "dark" : "light";
+      root.style.setProperty("--rim", `${Math.round(k.glow[0] * 255)} ${Math.round(k.glow[1] * 255)} ${Math.round(k.glow[2] * 255)}`);
+      root.style.setProperty("--night", k.win.toFixed(3));
     };
     applyCss(sample(ps));
 

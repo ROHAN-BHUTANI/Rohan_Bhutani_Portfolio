@@ -30,6 +30,14 @@ body { overflow-x: clip; }
 :focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 3px; border-radius: 6px; }
 ::selection { background: rgb(var(--accent) / .3); }
 
+/* Avatar lighting: --rim and --night are set from the scroll-driven sky (components/Stage.tsx). */
+.figure-img { filter: drop-shadow(0 0 1.5px rgb(var(--rim, 255 240 176) / .95)) drop-shadow(0 0 16px rgb(var(--rim, 255 240 176) / .35)) drop-shadow(0 14px 22px rgb(0 0 0 / .35)); }
+.breathe { transform-origin: 50% 100%; animation: breathe 5.5s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.004, 1.011); } }
+.glyph-glow { position: absolute; left: 47.5%; top: 31%; width: 36%; aspect-ratio: 1.7; transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: screen; filter: blur(7px);
+  background: radial-gradient(closest-side, rgb(255 190 70 / calc(.08 + var(--night, 0) * .85)), transparent 72%); }
+.figure-shadow { position: absolute; bottom: -1%; left: 50%; width: 70%; height: 5%; transform: translateX(-50%); border-radius: 50%; filter: blur(10px);
+  background: rgb(0 0 0 / calc(.4 - var(--night, 0) * .2)); }
 #top:focus-visible { outline: none; }
 .outline-text { color: transparent; -webkit-text-stroke: 2px rgb(var(--fg) / .6); }
 .no-scrollbar { scrollbar-width: none; }

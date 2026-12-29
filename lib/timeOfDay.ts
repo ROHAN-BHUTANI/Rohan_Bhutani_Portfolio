@@ -9,12 +9,12 @@ const K = (p: number, top: string, bot: string, glow: string, a: string, b: stri
 
 // daylight -> golden hour -> sunset -> dusk -> night -> deep night
 const KEYS: Key[] = [
-  K(0.0, "#6fa8e8", "#e6f0fa", "#fff2c9", "#7f9fd6", "#ffffff", 0, 0),
-  K(0.25, "#5f8fd0", "#fbe3b8", "#ffd27a", "#9aa6d8", "#fff0d8", 0, 0),
-  K(0.5, "#2c3470", "#a8431c", "#ff8a3d", "#4d3468", "#ff9a5c", 0.15, 0.2),
-  K(0.7, "#121538", "#4a2455", "#c06090", "#1b1c48", "#7a4a8a", 0.7, 0.8),
-  K(0.85, "#070916", "#121a3a", "#ffbf7a", "#0c1030", "#3b4a8a", 1, 1),
-  K(1.0, "#03040b", "#0a1030", "#ffc98a", "#070a22", "#2b3a78", 1, 1),
+  K(0.0, "#2f7df0", "#bfe3ff", "#fff0b0", "#2f63d8", "#8fd6ff", 0, 0),
+  K(0.25, "#3f6fd8", "#ffb347", "#ffcf4a", "#6a4fd0", "#ffc46b", 0, 0),
+  K(0.5, "#3a1470", "#ff4d1f", "#ff7a1a", "#8a1d8f", "#ff6a3d", 0.15, 0.2),
+  K(0.7, "#1a0f52", "#b02a7a", "#ff5aa0", "#4b1a8a", "#e0509e", 0.7, 0.8),
+  K(0.85, "#040824", "#0a1a5c", "#ffb347", "#0a1a6e", "#2a6cff", 1, 1),
+  K(1.0, "#02030c", "#061040", "#ffc04d", "#050c40", "#1f5bff", 1, 1),
 ];
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
