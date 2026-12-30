@@ -67,7 +67,7 @@ export const EXPERIENCE = [
 export const PROJECTS = [
   {
     id: "raft",
-    access: "Public repo, Raft branch",
+    access: "Public repo, Raft on main",
     problem: "Keep a key-value store from losing an acknowledged write when a node fails.",
     approach: "3-node Raft cluster on hashicorp/raft and BoltDB, with snapshots, leader redirect and linearizable reads.",
     result: "3-node quorum writes 840 to 1168 ops/s vs 2.0k to 2.4k for 1 node (laptop, local, fsync per commit). Fault-injection tests green under the race detector on 3 consecutive runs.",

@@ -57,6 +57,19 @@ export default function Projects() {
         ))}
       </ul>
 
+      <ul className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-sm" aria-label="All project links">
+        {PROJECTS.map((x) => (
+          <li key={x.id} className="flex flex-wrap items-center gap-x-2">
+            <span className="font-semibold">{x.title}:</span>
+            {x.links?.length ? x.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="inline-flex min-h-[44px] items-center text-accent underline underline-offset-2">
+                {l.label}<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )) : <span className="text-muted">{x.access}</span>}
+          </li>
+        ))}
+      </ul>
+
       <AnimatePresence mode="wait">
         <motion.article key={p.id} aria-live="polite"
           initial={reduce ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -12 }} transition={{ duration: 0.45 }}
